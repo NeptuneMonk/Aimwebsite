@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom'
 import { Footer } from './Footer'
 import { Header } from './Header'
+import { PrivacyConsentModal } from './PrivacyConsentModal'
 import { ScrollToTop } from './ScrollToTop'
 
 export function Layout() {
@@ -15,6 +16,7 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <PrivacyConsentModal />
     </div>
   )
 }

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { AppfolioLink } from '../components/AppfolioLink'
 import { AppfolioListingsEmbed } from '../components/AppfolioListingsEmbed'
 import { GuideLinks } from '../components/GuideLinks'
 import { Seo, breadcrumbSchema, localBusinessSchema, websiteSchema } from '../components/Seo'
@@ -144,14 +145,12 @@ export function HomePage() {
                   from its Apply Now button.
                 </p>
               </div>
-              <a
+              <AppfolioLink
                 href={appfolio.availableRentals.url}
-                target="_blank"
-                rel="noreferrer"
                 className="font-semibold text-aim hover:text-aim-dark"
               >
                 Open Full Availability on AppFolio →
-              </a>
+              </AppfolioLink>
             </div>
             <div className="mt-8">
               <AppfolioListingsEmbed

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { AppfolioLink } from '../components/AppfolioLink'
 import { FaqList } from '../components/FaqList'
 import { GuideLinks } from '../components/GuideLinks'
 import { PageHero } from '../components/PageHero'
@@ -36,16 +37,16 @@ export function TenantResourcesPage() {
             <p className="mt-2 leading-7">
               Sign in to the AppFolio Resident Portal to manage your resident account.
             </p>
-            <a href={appfolio.residentPortal.url} target="_blank" rel="noreferrer" className="mt-4 inline-flex font-semibold text-aim">
+            <AppfolioLink href={appfolio.residentPortal.url} className="mt-4 inline-flex font-semibold text-aim">
               Open Resident Access →
-            </a>
+            </AppfolioLink>
           </article>
           <article id="pay-rent" className="rounded-2xl border border-slate-200 p-5">
             <h3 className="font-serif text-xl text-navy">Pay Rent Online</h3>
             <p className="mt-2 leading-7">Rent payments are made after signing in to the Resident Portal.</p>
-            <a href={appfolio.residentPortal.url} target="_blank" rel="noreferrer" className="mt-4 inline-flex font-semibold text-aim">
+            <AppfolioLink href={appfolio.residentPortal.url} className="mt-4 inline-flex font-semibold text-aim">
               Pay rent through the portal →
-            </a>
+            </AppfolioLink>
           </article>
           <article id="request-maintenance" className="rounded-2xl border border-slate-200 p-5">
             <h3 className="font-serif text-xl text-navy">Request Maintenance</h3>
@@ -53,9 +54,15 @@ export function TenantResourcesPage() {
               A dedicated maintenance link is pending confirmation. Sign in to the Resident Portal or
               call {site.phoneDisplay} for urgent maintenance.
             </p>
-            <a href={appfolio.residentPortal.url} target="_blank" rel="noreferrer" className="mt-4 inline-flex font-semibold text-aim">
-              Open Resident Access →
-            </a>
+            {appfolio.submitMaintenance.url ? (
+              <AppfolioLink href={appfolio.submitMaintenance.url} className="mt-4 inline-flex font-semibold text-aim">
+                Request Maintenance →
+              </AppfolioLink>
+            ) : (
+              <AppfolioLink href={appfolio.residentPortal.url} className="mt-4 inline-flex font-semibold text-aim">
+                Open Resident Access →
+              </AppfolioLink>
+            )}
           </article>
           <article id="apply" className="rounded-2xl border border-slate-200 p-5">
             <h3 className="font-serif text-xl text-navy">Applying for a Rental</h3>

@@ -1,3 +1,4 @@
+import { AppfolioLink } from '../components/AppfolioLink'
 import { AppfolioListingsEmbed } from '../components/AppfolioListingsEmbed'
 import { GuideLinks } from '../components/GuideLinks'
 import { PageHero } from '../components/PageHero'
@@ -32,22 +33,18 @@ export function AvailableRentalsPage() {
             availability, themed in AIM blue. This website does not scrape or invent vacancies.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <a
+            <AppfolioLink
               href={appfolio.availableRentals.url}
-              target="_blank"
-              rel="noreferrer"
               className="inline-flex items-center justify-center rounded-md bg-aim px-5 py-3 text-center font-semibold text-white hover:bg-aim-dark"
             >
               Open Full Availability on AppFolio
-            </a>
-            <a
+            </AppfolioLink>
+            <AppfolioLink
               href={appfolio.rentalApplications.url}
-              target="_blank"
-              rel="noreferrer"
               className="inline-flex items-center justify-center rounded-md border border-white/40 bg-white/10 px-5 py-3 text-center font-semibold text-white hover:bg-white/20"
             >
               Apply online from a listing
-            </a>
+            </AppfolioLink>
           </div>
         </div>
 
@@ -89,14 +86,12 @@ export function AvailableRentalsPage() {
             >
               Back to live listings
             </a>
-            <a
+            <AppfolioLink
               href={appfolio.availableRentals.url}
-              target="_blank"
-              rel="noreferrer"
               className="inline-flex items-center justify-center rounded-md border border-navy bg-white px-5 py-3 text-center font-semibold text-navy hover:bg-surface"
             >
               Open Full Availability on AppFolio
-            </a>
+            </AppfolioLink>
           </div>
         </div>
       </section>

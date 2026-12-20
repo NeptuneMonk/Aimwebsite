@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { AppfolioLink } from '../components/AppfolioLink'
 import { FaqList } from '../components/FaqList'
 import { GuideLinks } from '../components/GuideLinks'
 import { PageHero } from '../components/PageHero'
@@ -49,9 +50,9 @@ export function OwnerResourcesPage() {
               questions.
             </p>
             {appfolio.ownerPortal.url ? (
-              <a href={appfolio.ownerPortal.url} target="_blank" rel="noreferrer" className="mt-4 inline-flex font-semibold text-aim">
+              <AppfolioLink href={appfolio.ownerPortal.url} className="mt-4 inline-flex font-semibold text-aim">
                 Open Owner Portal →
-              </a>
+              </AppfolioLink>
             ) : (
               <button type="button" onClick={() => setNoticeOpen(true)} className="mt-4 font-semibold text-aim">
                 Owner Portal status →

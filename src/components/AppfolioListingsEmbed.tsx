@@ -5,6 +5,8 @@ import {
   appfolioWidgetConfig,
   buildAppfolioListingEmbedUrl,
 } from '../config/appfolio'
+import { usePrivacyConsent } from '../context/PrivacyConsentContext'
+import { AppfolioLink } from './AppfolioLink'
 
 type AppfolioListingsEmbedProps = {
   propertyGroup?: string | null
@@ -53,6 +55,7 @@ function readPositiveHeight(value: unknown): number | null {
 }
 
 export function AppfolioListingsEmbed({ propertyGroup, compact = false }: AppfolioListingsEmbedProps) {
+  const { hasConsented, openConsentModal, agreeAndContinue } = usePrivacyConsent()
   const [iframeId] = useState(() => allocateAppfolioIframeId())
   const iframeRef = useRef<HTMLIFrameElement>(null)
   const minHeight = compact ? COMPACT_MIN_HEIGHT : FULL_MIN_HEIGHT
@@ -72,6 +75,8 @@ export function AppfolioListingsEmbed({ propertyGroup, compact = false }: Appfol
   )
 
   useEffect(() => {
+    if (!hasConsented) return
+
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== appfolioListingsOrigin) return
 
@@ -94,12 +99,13 @@ export function AppfolioListingsEmbed({ propertyGroup, compact = false }: Appfol
 
     window.addEventListener('message', onMessage)
     return () => window.removeEventListener('message', onMessage)
-  }, [iframeId, minHeight])
+  }, [hasConsented, iframeId, minHeight])
 
   useEffect(() => {
+    if (!hasConsented) return
     const timeoutId = window.setTimeout(() => setLoading(false), 10000)
     return () => window.clearTimeout(timeoutId)
-  }, [embedUrl])
+  }, [embedUrl, hasConsented])
 
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
@@ -112,54 +118,78 @@ export function AppfolioListingsEmbed({ propertyGroup, compact = false }: Appfol
               : 'Current AIM vacancies load directly from AppFolio. Apply from the listing you want.'}
           </p>
         </div>
-        <a
+        <AppfolioLink
           href={appfolio.availableRentals.url}
-          target="_blank"
-          rel="noreferrer"
           className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-md bg-aim px-4 py-2.5 text-sm font-semibold text-white hover:bg-aim-dark"
         >
           Open Full Availability on AppFolio
-        </a>
+        </AppfolioLink>
       </div>
 
-      <div className="relative bg-white">
-        {loading ? (
-          <div
-            className="absolute inset-x-0 top-0 z-10 flex items-start justify-center bg-white/80 px-4 py-10"
-            role="status"
-            aria-live="polite"
-          >
-            <p className="rounded-full bg-navy px-4 py-2 text-sm font-semibold text-white">
-              Loading live AppFolio listings…
-            </p>
+      {hasConsented ? (
+        <div className="relative bg-white">
+          {loading ? (
+            <div
+              className="absolute inset-x-0 top-0 z-10 flex items-start justify-center bg-white/80 px-4 py-10"
+              role="status"
+              aria-live="polite"
+            >
+              <p className="rounded-full bg-navy px-4 py-2 text-sm font-semibold text-white">
+                Loading live AppFolio listings…
+              </p>
+            </div>
+          ) : null}
+
+          <iframe
+            key={embedUrl}
+            ref={iframeRef}
+            id={iframeId}
+            title="Available Properties"
+            src={embedUrl}
+            className="block w-full border-0 transition-[height] duration-300 ease-out"
+            style={{ height: `${height}px`, minHeight: `${minHeight}px` }}
+            onLoad={() => setLoading(false)}
+          />
+        </div>
+      ) : (
+        <div className="bg-white px-4 py-12 text-center sm:px-8">
+          <p className="font-serif text-2xl text-navy">
+            Review & Agree to AIM's Privacy Policy to View Live AppFolio Listings
+          </p>
+          <p className="mx-auto mt-3 max-w-2xl leading-7 text-slate">
+            Live AppFolio listings stay locked until you review and agree to Aberdeen Investment
+            Management’s Privacy Policy.
+          </p>
+          <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <button
+              type="button"
+              onClick={() => openConsentModal()}
+              className="inline-flex min-h-11 items-center justify-center rounded-md bg-aim px-5 py-3 font-semibold text-white hover:bg-aim-dark"
+            >
+              Review Privacy Policy
+            </button>
+            <button
+              type="button"
+              onClick={() => agreeAndContinue()}
+              className="inline-flex min-h-11 items-center justify-center rounded-md border border-navy bg-white px-5 py-3 font-semibold text-navy hover:bg-surface"
+            >
+              I Understand & Agree — Continue
+            </button>
           </div>
-        ) : null}
-
-        <iframe
-          key={embedUrl}
-          ref={iframeRef}
-          id={iframeId}
-          title="Available Properties"
-          src={embedUrl}
-          className="block w-full border-0 transition-[height] duration-300 ease-out"
-          style={{ height: `${height}px`, minHeight: `${minHeight}px` }}
-          onLoad={() => setLoading(false)}
-        />
-      </div>
+        </div>
+      )}
 
       <div className="flex flex-col gap-3 border-t border-slate-200 bg-surface px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
         <p className="text-sm leading-6 text-slate">
           If listings do not appear, open AppFolio directly. Each live listing includes its own Apply
           Now button.
         </p>
-        <a
+        <AppfolioLink
           href={appfolio.availableRentals.url}
-          target="_blank"
-          rel="noreferrer"
           className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-md border border-navy bg-white px-4 py-2.5 text-sm font-semibold text-navy hover:bg-white/80"
         >
           Open Full Availability on AppFolio
-        </a>
+        </AppfolioLink>
       </div>
     </div>
   )
