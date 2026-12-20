@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
+import { AppfolioListingsEmbed } from '../components/AppfolioListingsEmbed'
 import { GuideLinks } from '../components/GuideLinks'
 import { Seo, breadcrumbSchema, localBusinessSchema, websiteSchema } from '../components/Seo'
 import { IconBuilding, IconCheck, IconLaptop, IconPin, IconShield } from '../components/Icons'
+import { appfolio, appfolioWidgetConfig } from '../config/appfolio'
 import { site } from '../config/site'
 import { assetUrl } from '../lib/assets'
 
@@ -129,6 +131,45 @@ export function HomePage() {
           </article>
         </div>
       </section>
+
+      {appfolioWidgetConfig.featuredPropertyGroup ? (
+        <section id="featured-listing" className="bg-surface py-16">
+          <div className="mx-auto max-w-6xl px-4">
+            <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+              <div>
+                <h2 className="font-serif text-3xl text-navy">Featured rental</h2>
+                <div className="mt-3 h-1 w-16 bg-aim" />
+                <p className="mt-4 max-w-2xl leading-7 text-slate">
+                  This featured vacancy is loaded live from AppFolio. Review the listing, then apply
+                  from its Apply Now button.
+                </p>
+              </div>
+              <a
+                href={appfolio.availableRentals.url}
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-aim hover:text-aim-dark"
+              >
+                Open Full Availability on AppFolio →
+              </a>
+            </div>
+            <div className="mt-8">
+              <AppfolioListingsEmbed
+                propertyGroup={appfolioWidgetConfig.featuredPropertyGroup}
+                compact
+              />
+            </div>
+            <div className="mt-6">
+              <Link
+                to="/available-rentals"
+                className="inline-flex rounded-md bg-aim px-5 py-3 font-semibold text-white hover:bg-aim-dark"
+              >
+                View all available rentals →
+              </Link>
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section id="appfolio" className="px-4 py-10">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 rounded-2xl bg-navy px-6 py-8 text-white lg:flex-row lg:items-center lg:justify-between">

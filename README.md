@@ -24,10 +24,9 @@ Edit these files instead of hunting through page components:
 | File | Purpose |
 | --- | --- |
 | `src/config/site.ts` | Business name, NAP, hours, email, map, contact-form provider |
-| `src/config/appfolio.ts` | Verified AppFolio URLs and pending Owner Portal / Maintenance placeholders |
+| `src/config/appfolio.ts` | Verified AppFolio URLs, official listings-embed settings, and pending Owner Portal / Maintenance placeholders |
 | `src/config/navigation.ts` | Header utility links, main nav, footer columns |
 | `src/config/team.ts` | Melanie R. Bobby profile and Riley placeholder |
-| `src/config/sampleListings.ts` | Sample preview listings only — not live vacancies |
 | `src/config/seo.ts` | Per-page titles, descriptions, and keywords |
 | `src/config/faqs.ts` | Tenant, owner, and local-guide FAQs used on-page and in JSON-LD |
 | `src/config/localResources.ts` | Verified Aberdeen, Brown County, and South Dakota resource links |

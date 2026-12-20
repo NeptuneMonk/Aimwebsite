@@ -53,3 +53,66 @@ export const appfolio = {
 } as const
 
 export type AppFolioConfig = typeof appfolio
+
+/**
+ * Official AppFolio listing-widget parameters, verified from
+ * https://aimmanagement.appfolio.com/javascripts/listing.js
+ *
+ * `featuredPropertyGroup` stays `null` until Melanie or Riley creates a
+ * 1-property "Featured" Property Group in AppFolio and sets this string.
+ * When it is a non-empty string, the Home page featured widget activates.
+ */
+export const appfolioWidgetConfig: {
+  hostUrl: string
+  themeColor: string
+  themeFont: string
+  defaultOrder: string
+  availableRentalsPropertyGroup: string | null
+  featuredPropertyGroup: string | null
+} = {
+  hostUrl: 'aimmanagement.appfolio.com',
+  themeColor: '#0083C2',
+  themeFont: 'Inter, system-ui, sans-serif',
+  defaultOrder: 'date_posted',
+  availableRentalsPropertyGroup: null,
+  featuredPropertyGroup: null,
+}
+
+export type AppfolioListingEmbedUrlOptions = {
+  iframeId: string
+  propertyGroup?: string | null
+  hostUrl?: string
+  themeColor?: string
+  themeFont?: string
+  defaultOrder?: string
+}
+
+/**
+ * Builds the official AppFolio listings embed URL used by listing.js,
+ * without `document.write`.
+ *
+ * Example:
+ * https://aimmanagement.appfolio.com/listings?theme_color=%230083C2&theme_font=Inter%2C%20system-ui%2C%20sans-serif&filters%5Border_by%5D=date_posted&iframe_id=af_iframe_0
+ */
+export function buildAppfolioListingEmbedUrl(options: AppfolioListingEmbedUrlOptions): string {
+  const hostUrl = options.hostUrl ?? appfolioWidgetConfig.hostUrl
+  const themeColor = options.themeColor ?? appfolioWidgetConfig.themeColor
+  const themeFont = options.themeFont ?? appfolioWidgetConfig.themeFont
+  const defaultOrder = options.defaultOrder ?? appfolioWidgetConfig.defaultOrder
+  const propertyGroup = options.propertyGroup?.trim() ?? ''
+
+  const params = [
+    `theme_color=${encodeURIComponent(themeColor)}`,
+    `theme_font=${encodeURIComponent(themeFont)}`,
+    `${encodeURIComponent('filters[order_by]')}=${encodeURIComponent(defaultOrder)}`,
+    `iframe_id=${encodeURIComponent(options.iframeId)}`,
+  ]
+
+  if (propertyGroup) {
+    params.push(`${encodeURIComponent('filters[property_list]')}=${encodeURIComponent(propertyGroup)}`)
+  }
+
+  return `https://${hostUrl}/listings?${params.join('&')}`
+}
+
+export const appfolioListingsOrigin = `https://${appfolioWidgetConfig.hostUrl}`

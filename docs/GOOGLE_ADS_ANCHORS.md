@@ -36,7 +36,7 @@ Direct loads, in-app navigation, and GitHub Pages `404.html` SPA restores all ho
 | Available rentals page | https://aim.management/available-rentals |
 | Live listings | https://aim.management/available-rentals#live-listings |
 | How to apply | https://aim.management/available-rentals#how-to-apply |
-| Listing preview layout | https://aim.management/available-rentals#preview-listings |
+| Apply from a live listing | https://aim.management/available-rentals#preview-listings |
 | Apply from tenant resources | https://aim.management/tenant-resources#apply |
 | Tenant inquiry | https://aim.management/contact#tenant-inquiry |
 | Finding a rental in Aberdeen | https://aim.management/renting-in-aberdeen#finding-a-rental |
