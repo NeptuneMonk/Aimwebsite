@@ -3,6 +3,7 @@ import { appfolio } from '../config/appfolio'
 import { footerColumns } from '../config/navigation'
 import { site } from '../config/site'
 import { assetUrl } from '../lib/assets'
+import { AppfolioLink } from './AppfolioLink'
 import { EqualHousingIcon } from './Icons'
 
 export function Footer() {
@@ -59,18 +60,18 @@ export function Footer() {
           <div className="text-sm leading-6 text-slate-200">
             <p className="font-semibold text-white">AppFolio portals</p>
             <p>
-              <a href={appfolio.availableRentals.url} target="_blank" rel="noreferrer" className="hover:text-white">
+              <AppfolioLink href={appfolio.availableRentals.url} className="hover:text-white">
                 Available Rentals
-              </a>
+              </AppfolioLink>
             </p>
             <p>
-              <a href={appfolio.residentPortal.url} target="_blank" rel="noreferrer" className="hover:text-white">
+              <AppfolioLink href={appfolio.residentPortal.url} className="hover:text-white">
                 Resident Access
-              </a>
+              </AppfolioLink>
             </p>
             <p>Owner Portal: pending confirmation</p>
             <p>
-              <Link to="/privacy" className="hover:text-white">
+              <Link to="/privacy-policy" className="hover:text-white">
                 Privacy Policy
               </Link>
             </p>
@@ -84,8 +85,13 @@ export function Footer() {
             <EqualHousingIcon className="mt-0.5 h-8 w-8 shrink-0 text-white" />
             <p>{site.equalHousingNotice}</p>
           </div>
-          <p>
-            © {year} {site.legalName}
+          <p className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Link to="/privacy-policy" className="font-semibold text-white hover:underline">
+              Privacy Policy
+            </Link>
+            <span>
+              © {year} {site.legalName}
+            </span>
           </p>
         </div>
       </div>

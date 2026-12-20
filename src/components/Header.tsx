@@ -2,7 +2,10 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { appfolio } from '../config/appfolio'
 import { mainNav, utilityLinks } from '../config/navigation'
+import { usePrivacyConsent } from '../context/PrivacyConsentContext'
 import { assetUrl } from '../lib/assets'
+import { openAppfolioUrl } from '../lib/appfolioNavigation'
+import { AppfolioLink } from './AppfolioLink'
 import { IconBuilding, IconChevron, IconClose, IconHome, IconMenu, IconUser, IconWrench } from './Icons'
 import { PendingLinkNotice } from './PendingLinkNotice'
 
@@ -17,6 +20,7 @@ const mobileActionClass =
 
 export function Header() {
   const location = useLocation()
+  const { requestConsent } = usePrivacyConsent()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [openMenu, setOpenMenu] = useState<string | null>(null)
   const [notice, setNotice] = useState<'owner' | 'maintenance' | null>(null)
@@ -60,20 +64,23 @@ export function Header() {
 
   const handleUtility = (kind: (typeof utilityLinks)[number]['kind']) => {
     if (kind === 'resident-portal' && appfolio.residentPortal.url) {
-      window.open(appfolio.residentPortal.url, '_blank', 'noopener,noreferrer')
+      const url = appfolio.residentPortal.url
+      requestConsent(() => openAppfolioUrl(url))
       return
     }
     if (kind === 'owner-portal') {
-      if (appfolio.ownerPortal.url) {
-        window.open(appfolio.ownerPortal.url, '_blank', 'noopener,noreferrer')
+      const url = appfolio.ownerPortal.url
+      if (url) {
+        requestConsent(() => openAppfolioUrl(url))
       } else {
         setNotice('owner')
       }
       return
     }
     if (kind === 'request-maintenance') {
-      if (appfolio.submitMaintenance.url) {
-        window.open(appfolio.submitMaintenance.url, '_blank', 'noopener,noreferrer')
+      const url = appfolio.submitMaintenance.url
+      if (url) {
+        requestConsent(() => openAppfolioUrl(url))
       } else {
         setNotice('maintenance')
       }
@@ -287,14 +294,9 @@ export function Header() {
           to the Resident Portal or call 605.225.8520 for urgent maintenance.
         </p>
         <p>
-          <a
-            className="font-semibold text-aim underline"
-            href={appfolio.residentPortal.url}
-            target="_blank"
-            rel="noreferrer"
-          >
+          <AppfolioLink className="font-semibold text-aim underline" href={appfolio.residentPortal.url}>
             Open Resident Access
-          </a>
+          </AppfolioLink>
         </p>
         <p>
           <Link

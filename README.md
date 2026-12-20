@@ -28,6 +28,7 @@ Edit these files instead of hunting through page components:
 | `src/config/navigation.ts` | Header utility links, main nav, footer columns |
 | `src/config/team.ts` | Melanie R. Bobby profile and Riley placeholder |
 | `src/config/seo.ts` | Per-page titles, descriptions, and keywords |
+| `src/data/privacyPolicy.ts` | Verbatim Aberdeen Investment Management Privacy Policy and Messaging Privacy Policy |
 | `src/config/faqs.ts` | Tenant, owner, and local-guide FAQs used on-page and in JSON-LD |
 | `src/config/localResources.ts` | Verified Aberdeen, Brown County, and South Dakota resource links |
 
@@ -58,7 +59,7 @@ contactForm: {
 - `/choosing-a-property-manager`
 - `/living-in-aberdeen`
 - `/rent-assistance-aberdeen`
-- `/privacy` (supporting page based on the published January 2020 policy)
+- `/privacy-policy` (verbatim main Privacy Policy and Messaging Privacy Policy; `/privacy` redirects here)
 
 Insurance content and 5th Street Storage are intentionally omitted.
 

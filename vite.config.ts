@@ -16,6 +16,7 @@ const spaRoutes = [
   'living-in-aberdeen',
   'rent-assistance-aberdeen',
   'privacy',
+  'privacy-policy',
 ]
 
 function normalizeBase(value: string | undefined): string {

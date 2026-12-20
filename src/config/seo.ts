@@ -94,11 +94,18 @@ export const pageSeo: Record<string, PageSeo> = {
     keywords:
       'rent assistance Aberdeen SD, utility assistance Brown County, Aberdeen Housing Authority, LIEAP South Dakota, 211 South Dakota',
   },
+  '/privacy-policy': {
+    title: 'Privacy Policy | Aberdeen Investment Management Inc.',
+    description:
+      'Privacy Policy and Messaging Privacy Policy for Aberdeen Investment Management Inc. and the aim.management website.',
+    path: '/privacy-policy',
+    keywords: 'AIM privacy policy, Aberdeen Investment Management privacy, messaging privacy policy',
+  },
   '/privacy': {
     title: 'Privacy Policy | Aberdeen Investment Management Inc.',
     description:
-      'Privacy Policy for Aberdeen Investment Management Inc. and the aim.management website.',
-    path: '/privacy',
-    keywords: 'AIM privacy policy, Aberdeen Investment Management privacy',
+      'Privacy Policy and Messaging Privacy Policy for Aberdeen Investment Management Inc. and the aim.management website.',
+    path: '/privacy-policy',
+    keywords: 'AIM privacy policy, Aberdeen Investment Management privacy, messaging privacy policy',
   },
 }

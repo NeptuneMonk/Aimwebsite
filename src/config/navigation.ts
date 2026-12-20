@@ -135,4 +135,5 @@ export const routes = [
   { path: '/choosing-a-property-manager', label: 'Choosing a Property Manager' },
   { path: '/living-in-aberdeen', label: 'Living in Aberdeen' },
   { path: '/rent-assistance-aberdeen', label: 'Rent & Utility Assistance' },
+  { path: '/privacy-policy', label: 'Privacy Policy' },
 ] as const

@@ -12,7 +12,7 @@ AIM already uses AppFolio. This website links to verified hosted pages and embed
 
 ## Live listings embed
 
-The official AIM-blue themed AppFolio embed is live on `/available-rentals`. The page loads AppFolio’s hosted listings iframe (`https://aimmanagement.appfolio.com/listings`) with:
+The official AIM-blue themed AppFolio embed is live on `/available-rentals`. Before any AppFolio portal, listing, or embed route opens, visitors review and agree to AIM’s Privacy Policy. Consent is cached in `localStorage` under `aim_privacy_consent_v1`. After agreement, the page loads AppFolio’s hosted listings iframe (`https://aimmanagement.appfolio.com/listings`) with:
 
 - `theme_color=#0083C2`
 - `theme_font=Inter, system-ui, sans-serif`
@@ -76,4 +76,4 @@ submitMaintenance: {
 }
 ```
 
-After those values are set, the header utility buttons will open the confirmed URLs instead of the pending-confirmation notice.
+After those values are set, the header utility buttons will open the confirmed URLs instead of the pending-confirmation notice. Those live AppFolio redirects still go through the Privacy Policy consent gate.
