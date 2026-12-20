@@ -18,8 +18,16 @@
           'rent-assistance-aberdeen',
           'privacy',
         ];
+        var base = '__AIM_BASE_URL__';
         var segments = location.pathname.split('/').filter(Boolean);
-        var pathSegmentsToKeep = segments.length && known.indexOf(segments[0]) === -1 ? 1 : 0;
+        var pathSegmentsToKeep = 0;
+
+        if (base.slice(0, 2) !== '__') {
+          pathSegmentsToKeep = base.split('/').filter(Boolean).length;
+        } else if (segments.length && known.indexOf(segments[0]) === -1) {
+          pathSegmentsToKeep = 1;
+        }
+
         var l = window.location;
         l.replace(
           l.protocol +
