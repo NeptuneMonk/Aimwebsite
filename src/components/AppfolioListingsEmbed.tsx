@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   appfolio,
   appfolioListingsOrigin,
@@ -20,6 +20,16 @@ type AppfolioIframeMessage = {
 const FULL_MIN_HEIGHT = 720
 const COMPACT_MIN_HEIGHT = 520
 const HEIGHT_PADDING = 10
+
+// AppFolio's listings page only echoes iframe_id values matching /^af_iframe_\d+$/.
+// Other ids are rewritten to "noframe", which would break auto-height.
+let nextAppfolioIframeIndex = 0
+
+function allocateAppfolioIframeId(): string {
+  const iframeId = `af_iframe_${nextAppfolioIframeIndex}`
+  nextAppfolioIframeIndex += 1
+  return iframeId
+}
 
 function parseAppfolioMessage(raw: unknown): AppfolioIframeMessage | null {
   let value: unknown = raw
@@ -43,11 +53,7 @@ function readPositiveHeight(value: unknown): number | null {
 }
 
 export function AppfolioListingsEmbed({ propertyGroup, compact = false }: AppfolioListingsEmbedProps) {
-  const reactId = useId()
-  const iframeId = useMemo(
-    () => `af_iframe_${reactId.replace(/[^a-zA-Z0-9_-]/g, '')}`,
-    [reactId],
-  )
+  const [iframeId] = useState(() => allocateAppfolioIframeId())
   const iframeRef = useRef<HTMLIFrameElement>(null)
   const minHeight = compact ? COMPACT_MIN_HEIGHT : FULL_MIN_HEIGHT
   const [height, setHeight] = useState(minHeight)

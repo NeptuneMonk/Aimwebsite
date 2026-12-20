@@ -31,22 +31,22 @@ export function AvailableRentalsPage() {
             AIM posts current rentals on AppFolio. The listings below are AIM’s live AppFolio
             availability, themed in AIM blue. This website does not scrape or invent vacancies.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
               href={appfolio.availableRentals.url}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex rounded-md bg-aim px-5 py-3 font-semibold text-white hover:bg-aim-dark"
+              className="inline-flex items-center justify-center rounded-md bg-aim px-5 py-3 text-center font-semibold text-white hover:bg-aim-dark"
             >
-              Open Full Availability on AppFolio →
+              Open Full Availability on AppFolio
             </a>
             <a
               href={appfolio.rentalApplications.url}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex rounded-md border border-white/40 bg-white/10 px-5 py-3 font-semibold text-white hover:bg-white/20"
+              className="inline-flex items-center justify-center rounded-md border border-white/40 bg-white/10 px-5 py-3 text-center font-semibold text-white hover:bg-white/20"
             >
-              Apply online from a listing →
+              Apply online from a listing
             </a>
           </div>
         </div>
@@ -82,10 +82,10 @@ export function AvailableRentalsPage() {
             the details AIM posted, then use that listing’s Apply Now button. You can also open the
             full availability page on AppFolio at any time.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
               href="#live-listings"
-              className="inline-flex rounded-md bg-aim px-5 py-3 font-semibold text-white hover:bg-aim-dark"
+              className="inline-flex items-center justify-center rounded-md bg-aim px-5 py-3 text-center font-semibold text-white hover:bg-aim-dark"
             >
               Back to live listings
             </a>
@@ -93,9 +93,9 @@ export function AvailableRentalsPage() {
               href={appfolio.availableRentals.url}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex rounded-md border border-navy bg-white px-5 py-3 font-semibold text-navy hover:bg-surface"
+              className="inline-flex items-center justify-center rounded-md border border-navy bg-white px-5 py-3 text-center font-semibold text-navy hover:bg-surface"
             >
-              Open Full Availability on AppFolio →
+              Open Full Availability on AppFolio
             </a>
           </div>
         </div>
