@@ -42,7 +42,7 @@ export function RentingInAberdeenPage() {
         imageAlt="A modest bungalow-style home with a front porch"
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-16">
+      <section id="finding-a-rental" className="mx-auto max-w-6xl px-4 py-16">
         <h2 className="font-serif text-3xl text-navy">Finding a house or apartment</h2>
         <div className="mt-3 h-1 w-16 bg-aim" />
         <div className="mt-6 max-w-3xl space-y-4 leading-8">
@@ -62,7 +62,7 @@ export function RentingInAberdeenPage() {
 
       <section className="bg-surface py-16">
         <div className="mx-auto grid max-w-6xl gap-6 px-4 md:grid-cols-2">
-          <article className="rounded-2xl bg-white p-6 shadow-sm">
+          <article id="walkthrough" className="rounded-2xl bg-white p-6 shadow-sm">
             <h2 className="font-serif text-2xl text-navy">What to inspect on a walkthrough</h2>
             <ul className="mt-4 list-disc space-y-2 pl-5 leading-7">
               <li>Heating, windows, doors, and signs of drafts before winter.</li>
@@ -72,7 +72,7 @@ export function RentingInAberdeenPage() {
               <li>Ask how move-in condition will be documented in writing and photos.</li>
             </ul>
           </article>
-          <article className="rounded-2xl bg-white p-6 shadow-sm">
+          <article id="lease-application" className="rounded-2xl bg-white p-6 shadow-sm">
             <h2 className="font-serif text-2xl text-navy">Lease, deposit, and application prep</h2>
             <ul className="mt-4 list-disc space-y-2 pl-5 leading-7">
               <li>Read the full lease before signing, including rent due dates and notice rules.</li>
@@ -85,7 +85,7 @@ export function RentingInAberdeenPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16">
+      <section id="city-resources" className="mx-auto max-w-6xl px-4 py-16">
         <h2 className="font-serif text-3xl text-navy">Official renting and city resources</h2>
         <p className="mt-4 max-w-3xl leading-7">
           These official pages are useful while you compare rentals and settle into Aberdeen.
@@ -103,7 +103,7 @@ export function RentingInAberdeenPage() {
         </div>
       </section>
 
-      <section className="bg-navy px-4 py-14 text-white">
+      <section id="why-aim" className="bg-navy px-4 py-14 text-white">
         <div className="mx-auto max-w-6xl">
           <h2 className="font-serif text-3xl">Why rent with a local Aberdeen manager</h2>
           <p className="mt-4 max-w-3xl leading-8 text-white/90">
@@ -124,7 +124,7 @@ export function RentingInAberdeenPage() {
         </div>
       </section>
 
-      <section className="py-16">
+      <section id="renting-faq" className="py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="font-serif text-3xl text-navy">Renting FAQs</h2>
           <div className="mt-6">

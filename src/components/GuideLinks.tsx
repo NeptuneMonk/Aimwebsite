@@ -8,7 +8,7 @@ type GuideLink = {
 
 export function GuideLinks({ title, links }: { title: string; links: GuideLink[] }) {
   return (
-    <section className="bg-surface py-12">
+    <section id="guides" className="bg-surface py-12">
       <div className="mx-auto max-w-6xl px-4">
         <h2 className="font-serif text-3xl text-navy">{title}</h2>
         <div className="mt-3 h-1 w-16 bg-aim" />

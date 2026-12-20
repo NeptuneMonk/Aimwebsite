@@ -41,7 +41,7 @@ export function OwnerResourcesPage() {
 
       <section className="mx-auto max-w-6xl px-4 py-16">
         <div className="grid gap-5 md:grid-cols-2">
-          <article className="rounded-2xl border border-slate-200 p-6">
+          <article id="owner-portal" className="rounded-2xl border border-slate-200 p-6">
             <h2 className="font-serif text-2xl text-navy">Owner Portal</h2>
             <p className="mt-3 leading-7">
               The Owner Portal link is pending confirmation from Melanie and Riley. AIM will publish
@@ -58,14 +58,14 @@ export function OwnerResourcesPage() {
               </button>
             )}
           </article>
-          <article className="rounded-2xl border border-slate-200 p-6">
+          <article id="owner-statements" className="rounded-2xl border border-slate-200 p-6">
             <h2 className="font-serif text-2xl text-navy">Statements and documents</h2>
             <p className="mt-3 leading-7">
               AIM uses AppFolio so owners and tenants can use secure online portals. After the Owner
               Portal link is confirmed, owners will be able to view statements and documents online.
             </p>
           </article>
-          <article className="rounded-2xl border border-slate-200 p-6">
+          <article id="inspections" className="rounded-2xl border border-slate-200 p-6">
             <h2 className="font-serif text-2xl text-navy">Inspection transparency</h2>
             <p className="mt-3 leading-7">
               AIM completes a move-in video, three- and nine-month walk-throughs, and a move-out
@@ -73,7 +73,7 @@ export function OwnerResourcesPage() {
               to move-in to document property condition.
             </p>
           </article>
-          <article className="rounded-2xl border border-slate-200 p-6">
+          <article id="maintenance-communication" className="rounded-2xl border border-slate-200 p-6">
             <h2 className="font-serif text-2xl text-navy">Maintenance communication</h2>
             <p className="mt-3 leading-7">
               AIM’s software supports communication through texts and emails so owners and tenants can
@@ -83,7 +83,7 @@ export function OwnerResourcesPage() {
         </div>
       </section>
 
-      <section className="bg-surface py-16">
+      <section id="onboarding" className="bg-surface py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="font-serif text-3xl text-navy">Onboarding steps</h2>
           <ol className="mt-6 space-y-3">
@@ -99,7 +99,7 @@ export function OwnerResourcesPage() {
         </div>
       </section>
 
-      <section className="py-16">
+      <section id="owner-faq" className="py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="font-serif text-3xl text-navy">Owner FAQs</h2>
           <div className="mt-6">

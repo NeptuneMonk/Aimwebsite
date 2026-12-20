@@ -26,7 +26,7 @@ export function AboutPage() {
         imageAlt="A single-story home with a landscaped front yard"
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-16">
+      <section id="who-we-are" className="mx-auto max-w-6xl px-4 py-16">
         <h2 className="font-serif text-3xl text-navy">Who we are</h2>
         <div className="mt-3 h-1 w-16 bg-aim" />
         <p className="mt-4 max-w-3xl leading-8">
@@ -36,7 +36,7 @@ export function AboutPage() {
         </p>
       </section>
 
-      <section className="bg-surface py-16">
+      <section id="team" className="bg-surface py-16">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 lg:grid-cols-2">
           <article className="overflow-hidden rounded-2xl bg-white shadow-sm">
             <img
@@ -87,7 +87,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16">
+      <section id="local-market" className="mx-auto max-w-6xl px-4 py-16">
         <h2 className="font-serif text-3xl text-navy">Local market focus</h2>
         <p className="mt-4 max-w-3xl leading-8">
           AIM’s work is focused on Aberdeen, SD and surrounding communities, including rural towns in

@@ -31,45 +31,47 @@ export function TenantResourcesPage() {
       <section className="mx-auto max-w-6xl px-4 py-16">
         <h2 className="font-serif text-3xl text-navy">Quick access</h2>
         <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          <article className="rounded-2xl border border-slate-200 p-5">
-            <h3 className="font-serif text-xl text-navy">Resident Portal</h3>
-            <p className="mt-2 leading-7">Sign in to AppFolio to manage your resident account.</p>
+          <article id="resident-access" className="rounded-2xl border border-slate-200 p-5">
+            <h3 className="font-serif text-xl text-navy">Resident Access</h3>
+            <p className="mt-2 leading-7">
+              Sign in to the AppFolio Resident Portal to manage your resident account.
+            </p>
             <a href={appfolio.residentPortal.url} target="_blank" rel="noreferrer" className="mt-4 inline-flex font-semibold text-aim">
-              Open Resident Portal →
+              Open Resident Access →
             </a>
           </article>
-          <article className="rounded-2xl border border-slate-200 p-5">
+          <article id="pay-rent" className="rounded-2xl border border-slate-200 p-5">
             <h3 className="font-serif text-xl text-navy">Pay Rent Online</h3>
             <p className="mt-2 leading-7">Rent payments are made after signing in to the Resident Portal.</p>
             <a href={appfolio.residentPortal.url} target="_blank" rel="noreferrer" className="mt-4 inline-flex font-semibold text-aim">
               Pay rent through the portal →
             </a>
           </article>
-          <article className="rounded-2xl border border-slate-200 p-5">
-            <h3 className="font-serif text-xl text-navy">Submit Maintenance</h3>
+          <article id="request-maintenance" className="rounded-2xl border border-slate-200 p-5">
+            <h3 className="font-serif text-xl text-navy">Request Maintenance</h3>
             <p className="mt-2 leading-7">
               A dedicated maintenance link is pending confirmation. Sign in to the Resident Portal or
               call {site.phoneDisplay} for urgent maintenance.
             </p>
             <a href={appfolio.residentPortal.url} target="_blank" rel="noreferrer" className="mt-4 inline-flex font-semibold text-aim">
-              Open Resident Portal →
+              Open Resident Access →
             </a>
           </article>
-          <article className="rounded-2xl border border-slate-200 p-5">
+          <article id="apply" className="rounded-2xl border border-slate-200 p-5">
             <h3 className="font-serif text-xl text-navy">Applying for a Rental</h3>
             <p className="mt-2 leading-7">Browse live listings and apply from the listing’s Apply Now button.</p>
             <Link to="/available-rentals" className="mt-4 inline-flex font-semibold text-aim">
               View available rentals →
             </Link>
           </article>
-          <article className="rounded-2xl border border-slate-200 p-5">
+          <article id="move-in-out" className="rounded-2xl border border-slate-200 p-5">
             <h3 className="font-serif text-xl text-navy">Move-In / Move-Out</h3>
             <p className="mt-2 leading-7">
               AIM takes pictures prior to move-in, completes a move-in video, and conducts a move-out
               inspection.
             </p>
           </article>
-          <article className="rounded-2xl border border-slate-200 p-5">
+          <article id="office-support" className="rounded-2xl border border-slate-200 p-5">
             <h3 className="font-serif text-xl text-navy">Office Support</h3>
             <p className="mt-2 leading-7">
               Call {site.phoneDisplay} or email {site.email}. Hours: {site.hoursDisplay}.
@@ -81,7 +83,7 @@ export function TenantResourcesPage() {
         </div>
       </section>
 
-      <section className="bg-surface py-16">
+      <section id="tenant-faq" className="bg-surface py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="font-serif text-3xl text-navy">Tenant FAQs</h2>
           <div className="mt-6">

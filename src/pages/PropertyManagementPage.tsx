@@ -59,7 +59,7 @@ export function PropertyManagementPage() {
         imageAlt="A well-kept two-story home with a front porch and lawn"
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-16">
+      <section id="services" className="mx-auto max-w-6xl px-4 py-16">
         <h2 className="font-serif text-3xl text-navy">What we offer owners</h2>
         <div className="mt-3 h-1 w-16 bg-aim" />
         <p className="mt-4 max-w-3xl leading-7">
@@ -77,7 +77,87 @@ export function PropertyManagementPage() {
         </div>
       </section>
 
-      <section className="bg-surface py-16">
+      <section id="inspections" className="bg-surface py-16">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className="font-serif text-3xl text-navy">Property inspections</h2>
+          <div className="mt-3 h-1 w-16 bg-aim" />
+          <p className="mt-4 max-w-3xl leading-7">
+            AIM documents condition with pictures prior to move-in and a move-in video. The company
+            also completes a three-month walk-through, a nine-month walk-through, and the move-out
+            inspection. Additional inspections are available if requested.
+          </p>
+        </div>
+      </section>
+
+      <section id="screening" className="py-16">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className="font-serif text-3xl text-navy">Tenant screening</h2>
+          <div className="mt-3 h-1 w-16 bg-aim" />
+          <p className="mt-4 max-w-3xl leading-7">
+            AIM screens all applicants. Software conducts a background and credit check as well as
+            rental history when reported by the rental companies.
+          </p>
+        </div>
+      </section>
+
+      <section id="marketing" className="bg-surface py-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 lg:grid-cols-2">
+          <div>
+            <h2 className="font-serif text-3xl text-navy">Rental marketing and photography</h2>
+            <div className="mt-3 h-1 w-16 bg-aim" />
+            <p className="mt-4 leading-7">
+              Professional photos are taken upon accepting the property into management. This is at
+              the company’s expense. Current vacancies are listed on AppFolio so prospective tenants
+              can review each live listing and apply from that listing’s Apply Now button.
+            </p>
+          </div>
+          <img
+            src={assetUrl('/images/single-family-street.jpg')}
+            alt="A quiet residential street with single-family homes"
+            className="w-full rounded-2xl object-cover"
+          />
+        </div>
+      </section>
+
+      <section id="single-family" className="py-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 lg:grid-cols-2">
+          <img
+            src={assetUrl('/images/owners-single-family.jpg')}
+            alt="A well-kept two-story home with a front porch"
+            className="w-full rounded-2xl object-cover"
+          />
+          <div>
+            <h2 className="font-serif text-3xl text-navy">Single-family rental management</h2>
+            <div className="mt-3 h-1 w-16 bg-aim" />
+            <p className="mt-4 leading-7">
+              AIM manages single-family homes throughout Aberdeen and surrounding communities, with
+              in-person meetings at the rental, documented inspections, tenant screening, and
+              AppFolio owner reporting.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="multifamily" className="bg-surface py-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 lg:grid-cols-2">
+          <div>
+            <h2 className="font-serif text-3xl text-navy">Multifamily property management</h2>
+            <div className="mt-3 h-1 w-16 bg-aim" />
+            <p className="mt-4 leading-7">
+              AIM also manages multifamily rental properties in Aberdeen and surrounding communities.
+              Owners and tenants use AppFolio portals for convenient online access to account tools,
+              statements, and documents.
+            </p>
+          </div>
+          <img
+            src={assetUrl('/images/multifamily-community.jpg')}
+            alt="A low-rise multifamily apartment community with lawns and parking"
+            className="w-full rounded-2xl object-cover"
+          />
+        </div>
+      </section>
+
+      <section id="owner-consultation" className="py-16">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 lg:grid-cols-2">
           <img
             src={assetUrl('/images/aim-hero-small-house.jpg')}

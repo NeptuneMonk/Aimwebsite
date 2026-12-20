@@ -41,7 +41,7 @@ export function RentAssistancePage() {
         imageAlt="A modest apartment building with trees and parking"
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-12">
+      <section id="confirm-details" className="mx-auto max-w-6xl px-4 py-12">
         <div className="rounded-2xl border border-amber-300 bg-amber-50 px-5 py-4 text-amber-950">
           <p className="font-semibold">Confirm details with each organization</p>
           <p className="mt-2 leading-7">
@@ -52,14 +52,14 @@ export function RentAssistancePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-16">
+      <section id="helpline" className="mx-auto max-w-6xl px-4 pb-16">
         <h2 className="font-serif text-3xl text-navy">24/7 first call</h2>
         <div className="mt-6">
           <ResourceGrid resources={[assistanceResources.helpline211]} />
         </div>
       </section>
 
-      <section className="bg-surface py-16">
+      <section id="housing-assistance" className="bg-surface py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="font-serif text-3xl text-navy">Housing and rental assistance</h2>
           <div className="mt-8">
@@ -83,7 +83,7 @@ export function RentAssistancePage() {
         </div>
       </section>
 
-      <section className="py-16">
+      <section id="utility-assistance" className="py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="font-serif text-3xl text-navy">Energy and utility assistance</h2>
           <div className="mt-8">
@@ -92,7 +92,7 @@ export function RentAssistancePage() {
         </div>
       </section>
 
-      <section className="bg-surface py-16">
+      <section id="crisis-support" className="bg-surface py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="font-serif text-3xl text-navy">Additional community and crisis support</h2>
           <div className="mt-8">
@@ -103,7 +103,7 @@ export function RentAssistancePage() {
         </div>
       </section>
 
-      <section className="py-16">
+      <section id="assistance-faq" className="py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="font-serif text-3xl text-navy">Assistance FAQs</h2>
           <div className="mt-6">

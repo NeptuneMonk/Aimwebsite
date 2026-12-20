@@ -12,7 +12,7 @@ export function PrivacyPage() {
           ]),
         ]}
       />
-      <section className="mx-auto max-w-3xl px-4 py-16">
+      <section id="privacy-policy" className="mx-auto max-w-3xl px-4 py-16">
         <h1 className="font-serif text-4xl text-navy">Privacy Policy</h1>
         <div className="mt-4 h-1 w-16 bg-aim" />
         <p className="mt-6 leading-8">

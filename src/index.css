@@ -22,6 +22,20 @@ html {
   scroll-behavior: smooth;
 }
 
+:root {
+  --sticky-header-offset: 12.5rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --sticky-header-offset: 9.75rem;
+  }
+}
+
+[id] {
+  scroll-margin-top: var(--sticky-header-offset);
+}
+
 body {
   margin: 0;
   min-width: 320px;

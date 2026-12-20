@@ -65,7 +65,7 @@ export function Footer() {
             </p>
             <p>
               <a href={appfolio.residentPortal.url} target="_blank" rel="noreferrer" className="hover:text-white">
-                Resident Portal
+                Resident Access
               </a>
             </p>
             <p>Owner Portal: pending confirmation</p>

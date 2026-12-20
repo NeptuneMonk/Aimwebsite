@@ -10,7 +10,7 @@ type PageHeroProps = {
 
 export function PageHero({ eyebrow, title, description, image, imageAlt }: PageHeroProps) {
   return (
-    <section className="relative isolate overflow-hidden bg-navy">
+    <section id="page-hero" className="relative isolate overflow-hidden bg-navy">
       <img
         src={assetUrl(image)}
         alt={imageAlt}
