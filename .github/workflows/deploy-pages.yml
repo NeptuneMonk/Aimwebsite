@@ -33,19 +33,29 @@ jobs:
       - name: Determine base path
         id: base
         env:
-          GH_TOKEN: ${{ github.token }}
           REPO_NAME: ${{ github.event.repository.name }}
+          CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
         run: |
+          set -euo pipefail
+
           repo_name="${REPO_NAME:-${GITHUB_REPOSITORY#*/}}"
-          pages_cname="$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '.cname // empty' 2>/dev/null || true)"
+          if [ -z "$repo_name" ]; then
+            echo "Unable to determine repository name for GitHub Pages base path." >&2
+            exit 1
+          fi
 
           file_cname=""
           if [ -f public/CNAME ]; then
             file_cname="$(tr -d '[:space:]' < public/CNAME)"
           fi
 
-          if [ -n "$file_cname" ] || [ -n "$pages_cname" ]; then
-            echo "Custom domain enabled (${file_cname:-$pages_cname}); using VITE_BASE_PATH=/"
+          custom_domain="$(printf '%s' "${CUSTOM_DOMAIN:-}" | tr -d '[:space:]')"
+
+          # Project Pages must use /<repo>/ unless a real custom domain is configured.
+          # Do not infer a custom domain from the Pages API: a 404 JSON body is non-empty
+          # and previously caused VITE_BASE_PATH=/ on the first deploy.
+          if [ -n "$file_cname" ] || [ -n "$custom_domain" ]; then
+            echo "Custom domain enabled (${file_cname:-$custom_domain}); using VITE_BASE_PATH=/"
             echo "path=/" >> "$GITHUB_OUTPUT"
           else
             echo "No custom domain; using project Pages base /${repo_name}/"
@@ -55,7 +65,28 @@ jobs:
       - name: Build
         env:
           VITE_BASE_PATH: ${{ steps.base.outputs.path }}
-        run: npm run build
+        run: |
+          set -euo pipefail
+          if [ -z "${VITE_BASE_PATH}" ]; then
+            echo "VITE_BASE_PATH resolved empty; refusing to build with Vite's default base /." >&2
+            exit 1
+          fi
+          echo "Building with VITE_BASE_PATH=${VITE_BASE_PATH}"
+          npm run build
+
+      - name: Verify built asset paths
+        env:
+          VITE_BASE_PATH: ${{ steps.base.outputs.path }}
+        run: |
+          set -euo pipefail
+          if [ "$VITE_BASE_PATH" = "/" ]; then
+            grep -q 'src="/assets/' dist/index.html
+            grep -q 'href="/favicons/' dist/index.html
+          else
+            grep -q "src=\"${VITE_BASE_PATH}assets/" dist/index.html
+            grep -q "href=\"${VITE_BASE_PATH}favicons/" dist/index.html
+          fi
+          test -f dist/404.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
