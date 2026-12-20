@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Aberdeen Investment Management Inc.</title>
+    <script>
+      (function () {
+        var known = [
+          'property-management',
+          'available-rentals',
+          'tenant-resources',
+          'owner-resources',
+          'about',
+          'contact',
+          'renting-in-aberdeen',
+          'choosing-a-property-manager',
+          'living-in-aberdeen',
+          'rent-assistance-aberdeen',
+          'privacy',
+        ];
+        var segments = location.pathname.split('/').filter(Boolean);
+        var pathSegmentsToKeep = segments.length && known.indexOf(segments[0]) === -1 ? 1 : 0;
+        var l = window.location;
+        l.replace(
+          l.protocol +
+            '//' +
+            l.hostname +
+            (l.port ? ':' + l.port : '') +
+            l.pathname
+              .split('/')
+              .slice(0, 1 + pathSegmentsToKeep)
+              .join('/') +
+            '/?/' +
+            l.pathname
+              .slice(1)
+              .split('/')
+              .slice(pathSegmentsToKeep)
+              .join('/')
+              .replace(/&/g, '~and~') +
+            (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+            l.hash,
+        );
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
