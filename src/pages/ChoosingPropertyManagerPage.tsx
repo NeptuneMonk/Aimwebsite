@@ -132,12 +132,12 @@ export function ChoosingPropertyManagerPage() {
           {
             to: '/property-management',
             label: 'Property Management',
-            text: 'AIM’s verified owner services for Aberdeen-area rentals.',
+            text: 'AIM’s owner services for Aberdeen-area rentals.',
           },
           {
             to: '/owner-resources',
             label: 'Owner Resources',
-            text: 'Portal status, inspections, onboarding, and owner FAQs.',
+            text: 'Portal access, inspections, onboarding, and owner FAQs.',
           },
         ]}
       />

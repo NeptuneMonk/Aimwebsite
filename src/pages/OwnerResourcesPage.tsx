@@ -45,9 +45,8 @@ export function OwnerResourcesPage() {
           <article id="owner-portal" className="rounded-2xl border border-slate-200 p-6">
             <h2 className="font-serif text-2xl text-navy">Owner Portal</h2>
             <p className="mt-3 leading-7">
-              The Owner Portal link is pending confirmation from Melanie and Riley. AIM will publish
-              the confirmed AppFolio owner link here. Until then, contact the office for owner account
-              questions.
+              Need Owner Portal access? Call our office at 605.225.8520 or email info@aim.management
+              and we’ll get you right in.
             </p>
             {appfolio.ownerPortal.url ? (
               <AppfolioLink href={appfolio.ownerPortal.url} className="mt-4 inline-flex font-semibold text-aim">
@@ -55,15 +54,15 @@ export function OwnerResourcesPage() {
               </AppfolioLink>
             ) : (
               <button type="button" onClick={() => setNoticeOpen(true)} className="mt-4 font-semibold text-aim">
-                Owner Portal status →
+                Get Owner Portal help →
               </button>
             )}
           </article>
           <article id="owner-statements" className="rounded-2xl border border-slate-200 p-6">
             <h2 className="font-serif text-2xl text-navy">Statements and documents</h2>
             <p className="mt-3 leading-7">
-              AIM uses AppFolio so owners and tenants can use secure online portals. After the Owner
-              Portal link is confirmed, owners will be able to view statements and documents online.
+              AIM uses AppFolio so owners and tenants can use secure online portals. For statements
+              and documents, call 605.225.8520 or email info@aim.management.
             </p>
           </article>
           <article id="inspections" className="rounded-2xl border border-slate-200 p-6">
@@ -120,19 +119,18 @@ export function OwnerResourcesPage() {
           {
             to: '/property-management',
             label: 'Property Management',
-            text: 'AIM’s verified services for Aberdeen-area rentals.',
+            text: 'AIM’s owner services for Aberdeen-area rentals.',
           },
         ]}
       />
 
       <PendingLinkNotice
         open={noticeOpen}
-        title="Owner Portal link pending confirmation"
+        title="Need Owner Portal access?"
         onClose={() => setNoticeOpen(false)}
       >
         <p>
-          The Owner Portal URL has not been confirmed yet. AIM will activate the Owner Portal link
-          once Melanie and Riley confirm it.
+          Call our office at 605.225.8520 or email info@aim.management and we’ll get you right in.
         </p>
       </PendingLinkNotice>
     </>

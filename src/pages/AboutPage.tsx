@@ -68,16 +68,12 @@ export function AboutPage() {
             </div>
           </article>
 
-          <article className="rounded-2xl border border-dashed border-slate-300 bg-white p-6">
+          <article className="rounded-2xl bg-white p-6 shadow-sm">
             <div className="flex h-40 items-center justify-center rounded-xl bg-surface text-navy">
               <span className="font-serif text-4xl">R</span>
             </div>
             <h2 className="mt-6 font-serif text-3xl text-navy">{team.riley.name}</h2>
-            <p className="mt-2 inline-flex rounded-full bg-amber-100 px-3 py-1 text-sm font-semibold text-amber-950">
-              Profile pending confirmation
-            </p>
-            <p className="mt-4 leading-7">{team.riley.pendingNote}</p>
-            <p className="mt-3">
+            <p className="mt-4 leading-7">
               Email:{' '}
               <a href={`mailto:${team.riley.email}`} className="font-semibold text-aim">
                 {team.riley.email}

@@ -109,9 +109,8 @@ export function RentingInAberdeenPage() {
           <p className="mt-4 max-w-3xl leading-8 text-white/90">
             AIM is a local property management company serving Aberdeen and surrounding communities.
             Residents can use AppFolio to pay rent online, and the local team can be reached at the
-            Aberdeen office during weekday hours. A dedicated maintenance link is still pending
-            confirmation; existing tenants can sign in to the Resident Portal or call 605.225.8520
-            for urgent maintenance.
+            Aberdeen office during weekday hours. Residents can submit maintenance requests through
+            the Resident Portal, or call 605.225.8520 for urgent issues.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to="/available-rentals" className="rounded-md bg-aim px-5 py-3 font-semibold text-white">

@@ -275,12 +275,11 @@ export function Header() {
 
       <PendingLinkNotice
         open={notice === 'owner'}
-        title="Owner Portal link pending confirmation"
+        title="Need Owner Portal access?"
         onClose={() => setNotice(null)}
       >
         <p>
-          The Owner Portal URL has not been confirmed yet. AIM will activate Melanie and Riley’s Owner
-          Portal link once it is confirmed. Please contact the office for owner account questions.
+          Call our office at 605.225.8520 or email info@aim.management and we’ll get you right in.
         </p>
       </PendingLinkNotice>
 
@@ -290,8 +289,8 @@ export function Header() {
         onClose={() => setNotice(null)}
       >
         <p>
-          A dedicated maintenance link is still pending confirmation. Existing tenants should sign in
-          to the Resident Portal or call 605.225.8520 for urgent maintenance.
+          Submit maintenance requests through your Resident Portal, or call 605.225.8520 for urgent
+          issues.
         </p>
         <p>
           <AppfolioLink className="font-semibold text-aim underline" href={appfolio.residentPortal.url}>

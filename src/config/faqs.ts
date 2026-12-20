@@ -7,7 +7,7 @@ export const tenantFaqs: FaqItem[] = [
   {
     question: 'Where can I see current apartments and houses for rent?',
     answer:
-      'Current availability is posted on the AIM AppFolio listings page at https://aimmanagement.appfolio.com/listings. This website does not publish live vacancies.',
+      'Current availability is posted on the AIM AppFolio listings page at https://aimmanagement.appfolio.com/listings. You can also browse those live vacancies on the Available Rentals page.',
   },
   {
     question: 'How do I apply for a rental?',
@@ -22,7 +22,7 @@ export const tenantFaqs: FaqItem[] = [
   {
     question: 'How do I request maintenance?',
     answer:
-      'A dedicated maintenance link is still being confirmed. Existing tenants should sign in to the Resident Portal or call the office at 605.225.8520. For urgent maintenance, call 605.225.8520.',
+      'Submit maintenance requests through your Resident Portal, or call 605.225.8520 for urgent issues.',
   },
   {
     question: 'What should I expect at move-in and move-out?',
@@ -50,7 +50,7 @@ export const ownerFaqs: FaqItem[] = [
   {
     question: 'How can owners review statements and documents?',
     answer:
-      'AIM uses AppFolio for owner and tenant portals. The Owner Portal link is pending confirmation. Until that link is published, contact the office for owner account questions.',
+      'AIM uses AppFolio for owner and tenant portals. Need Owner Portal access? Call our office at 605.225.8520 or email info@aim.management and we’ll get you right in.',
   },
   {
     question: 'What inspections does AIM complete?',
@@ -73,7 +73,7 @@ export const rentingGuideFaqs: FaqItem[] = [
   {
     question: 'Where can I see houses and apartments for rent in Aberdeen, SD?',
     answer:
-      'AIM posts current vacancies on AppFolio at https://aimmanagement.appfolio.com/listings. This website does not publish live rental listings.',
+      'AIM posts current vacancies on AppFolio at https://aimmanagement.appfolio.com/listings. You can also browse those live listings on the Available Rentals page.',
   },
   {
     question: 'Where can I read a South Dakota guide to renting an apartment?',
@@ -88,7 +88,7 @@ export const rentingGuideFaqs: FaqItem[] = [
   {
     question: 'How do AIM residents pay rent or request maintenance?',
     answer:
-      'Residents sign in to the AppFolio Resident Portal. A dedicated maintenance link is still pending confirmation, so tenants can also call 605.225.8520 for urgent maintenance.',
+      'Residents sign in to the AppFolio Resident Portal to pay rent. Submit maintenance requests through the Resident Portal, or call 605.225.8520 for urgent issues.',
   },
 ]
 
