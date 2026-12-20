@@ -96,3 +96,4 @@ Nick approved publishing this source to the repository. Keep the client checklis
 
 - `docs/APPFOLIO_INTEGRATION_PLAN.md`
 - `docs/CLIENT_APPROVAL_CHECKLIST.md`
+- `docs/GOOGLE_ADS_ANCHORS.md`

@@ -20,7 +20,7 @@ export const tenantFaqs: FaqItem[] = [
       'Sign in to the Resident Portal at https://aimmanagement.appfolio.com/connect/users/sign_in. After you log in, you can pay rent and view resident account tools.',
   },
   {
-    question: 'How do I submit a maintenance request?',
+    question: 'How do I request maintenance?',
     answer:
       'A dedicated maintenance link is still being confirmed. Existing tenants should sign in to the Resident Portal or call the office at 605.225.8520. For urgent maintenance, call 605.225.8520.',
   },

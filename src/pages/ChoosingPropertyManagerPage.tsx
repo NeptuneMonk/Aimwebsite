@@ -68,7 +68,7 @@ export function ChoosingPropertyManagerPage() {
         imageAlt="A well-kept two-story home with a front porch"
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-16">
+      <section id="what-to-look-for" className="mx-auto max-w-6xl px-4 py-16">
         <h2 className="font-serif text-3xl text-navy">What to look for</h2>
         <div className="mt-3 h-1 w-16 bg-aim" />
         <div className="mt-8 grid gap-5 md:grid-cols-2">
@@ -81,7 +81,7 @@ export function ChoosingPropertyManagerPage() {
         </div>
       </section>
 
-      <section className="bg-surface py-16">
+      <section id="why-aim" className="bg-surface py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="font-serif text-3xl text-navy">Why AIM</h2>
           <div className="mt-3 h-1 w-16 bg-aim" />
@@ -117,7 +117,7 @@ export function ChoosingPropertyManagerPage() {
         </div>
       </section>
 
-      <section className="py-16">
+      <section id="owner-faq" className="py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="font-serif text-3xl text-navy">Owner FAQs</h2>
           <div className="mt-6">

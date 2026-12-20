@@ -12,8 +12,8 @@ export type NavItem = {
 
 export const utilityLinks = [
   { id: 'owner-portal', label: 'Owner Portal', kind: 'owner-portal' as const },
-  { id: 'resident-portal', label: 'Resident Portal', kind: 'resident-portal' as const },
-  { id: 'submit-maintenance', label: 'Submit Maintenance', kind: 'submit-maintenance' as const },
+  { id: 'resident-portal', label: 'Resident Access', kind: 'resident-portal' as const },
+  { id: 'request-maintenance', label: 'Request Maintenance', kind: 'request-maintenance' as const },
 ] as const
 
 export const mainNav: NavItem[] = [

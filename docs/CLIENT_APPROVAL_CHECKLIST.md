@@ -5,7 +5,7 @@ For Melanie R. Bobby and Riley, before GitHub Pages deployment.
 ## AppFolio links
 
 - [ ] Confirm the Owner Portal URL, or confirm that owners should keep using the office contact path for now.
-- [ ] Confirm a dedicated Submit Maintenance URL, or confirm that tenants should keep using the Resident Portal and `605.225.8520`.
+- [ ] Confirm a dedicated Request Maintenance URL, or confirm that tenants should keep using the Resident Portal and `605.225.8520`.
 - [ ] Confirm that Available Rentals should continue to point to https://aimmanagement.appfolio.com/listings.
 - [ ] Confirm that Resident Portal should continue to point to https://aimmanagement.appfolio.com/connect/users/sign_in.
 

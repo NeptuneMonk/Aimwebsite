@@ -43,7 +43,7 @@ export const appfolio = {
       'Owner Portal URL has not been confirmed. Do not invent an AppFolio owner login URL. Until confirmed, owners should use the Contact page.',
   },
   submitMaintenance: {
-    label: 'Submit Maintenance',
+    label: 'Request Maintenance',
     url: null as string | null,
     verified: false,
     status: 'pending_confirmation' as const,

@@ -15,7 +15,7 @@ AIM already uses AppFolio. This website links to verified hosted pages. It does 
 | Config key | Current value | Until confirmed |
 | --- | --- | --- |
 | `appfolio.ownerPortal.url` | `null` | Show a notice and send owners to Contact / the office phone |
-| `appfolio.submitMaintenance.url` | `null` | Direct tenants to the Resident Portal or `605.225.8520` |
+| `appfolio.submitMaintenance.url` | `null` | Direct tenants to Resident Access / the Resident Portal or `605.225.8520` |
 
 Never invent an AppFolio owner or maintenance URL.
 

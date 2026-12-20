@@ -41,7 +41,7 @@ export function LivingInAberdeenPage() {
         imageAlt="A quiet residential street with single-family homes"
       />
 
-      <section className="mx-auto max-w-6xl px-4 py-16">
+      <section id="newcomer-overview" className="mx-auto max-w-6xl px-4 py-16">
         <h2 className="font-serif text-3xl text-navy">A practical newcomer overview</h2>
         <div className="mt-3 h-1 w-16 bg-aim" />
         <p className="mt-4 max-w-3xl leading-8">
@@ -51,7 +51,7 @@ export function LivingInAberdeenPage() {
         </p>
       </section>
 
-      <section className="bg-surface py-16">
+      <section id="parks" className="bg-surface py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="font-serif text-3xl text-navy">Aberdeen Parks, Recreation & Forestry</h2>
           <div className="mt-8">
@@ -72,7 +72,7 @@ export function LivingInAberdeenPage() {
         </div>
       </section>
 
-      <section className="py-16">
+      <section id="state-parks" className="py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="font-serif text-3xl text-navy">South Dakota Game, Fish & Parks</h2>
           <div className="mt-8">
@@ -91,7 +91,7 @@ export function LivingInAberdeenPage() {
         </div>
       </section>
 
-      <section className="bg-surface py-16">
+      <section id="community" className="bg-surface py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="font-serif text-3xl text-navy">Community, events, and city services</h2>
           <div className="mt-8">
@@ -112,7 +112,7 @@ export function LivingInAberdeenPage() {
         </div>
       </section>
 
-      <section className="py-16">
+      <section id="living-faq" className="py-16">
         <div className="mx-auto max-w-6xl px-4">
           <h2 className="font-serif text-3xl text-navy">Living in Aberdeen FAQs</h2>
           <div className="mt-6">

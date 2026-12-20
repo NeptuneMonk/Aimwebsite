@@ -39,7 +39,7 @@ export function HomePage() {
         ]}
       />
 
-      <section className="relative isolate min-h-[34rem] overflow-hidden">
+      <section id="hero" className="relative isolate min-h-[34rem] overflow-hidden">
         <img
           src={assetUrl('/images/hero-midwest-ranch.jpg')}
           alt="A modest single-family ranch home with a green lawn and mature trees"
@@ -72,7 +72,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="border-y border-slate-200 bg-white" aria-label="Why owners and tenants choose AIM">
+      <section id="why-aim" className="border-y border-slate-200 bg-white" aria-label="Why owners and tenants choose AIM">
         <div className="mx-auto grid max-w-6xl md:grid-cols-4">
           {trustItems.map((item, index) => {
             const Icon = item.icon
@@ -92,7 +92,7 @@ export function HomePage() {
 
       <section className="bg-surface py-16">
         <div className="mx-auto grid max-w-6xl gap-6 px-4 lg:grid-cols-2">
-          <article className="overflow-hidden rounded-2xl bg-white shadow-sm md:grid md:grid-cols-2">
+          <article id="owners" className="overflow-hidden rounded-2xl bg-white shadow-sm md:grid md:grid-cols-2">
             <img
               src={assetUrl('/images/owners-single-family.jpg')}
               alt="A well-kept two-story home with a front porch"
@@ -110,7 +110,7 @@ export function HomePage() {
             </div>
           </article>
 
-          <article className="overflow-hidden rounded-2xl bg-white shadow-sm md:grid md:grid-cols-2">
+          <article id="tenants" className="overflow-hidden rounded-2xl bg-white shadow-sm md:grid md:grid-cols-2">
             <img
               src={assetUrl('/images/tenants-multifamily.jpg')}
               alt="A modest two-story apartment building with trees and parking"
@@ -130,7 +130,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="px-4 py-10">
+      <section id="appfolio" className="px-4 py-10">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 rounded-2xl bg-navy px-6 py-8 text-white lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p className="inline-flex rounded-full bg-white/10 px-3 py-1 text-sm font-semibold tracking-wide">
@@ -141,7 +141,7 @@ export function HomePage() {
             </p>
           </div>
           <ul className="space-y-2 text-sm">
-            {['Pay Rent Online', 'Submit & Track Maintenance', 'View Statements & Documents'].map((item) => (
+            {['Pay Rent Online', 'Request & Track Maintenance', 'View Statements & Documents'].map((item) => (
               <li key={item} className="flex items-center gap-2">
                 <IconCheck className="h-4 w-4 text-aim" />
                 {item}
@@ -151,7 +151,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="py-16">
+      <section id="properties" className="py-16">
         <div className="mx-auto max-w-6xl px-4">
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
@@ -193,7 +193,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="bg-aim px-4 py-14 text-white">
+      <section id="consultation" className="bg-aim px-4 py-14 text-white">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="font-serif text-3xl">Own a rental in Aberdeen, SD?</h2>
