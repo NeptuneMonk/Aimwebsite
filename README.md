@@ -79,15 +79,15 @@ Custom domain build (`https://aim.management/`):
 VITE_BASE_PATH=/ npm run build
 ```
 
-The GitHub Actions workflow `.github/workflows/deploy-pages.yml` builds `dist/` and deploys to GitHub Pages on push to `main` or `workflow_dispatch`. If a custom domain is enabled (`public/CNAME` or the `CUSTOM_DOMAIN` repository variable), the workflow uses base `/`. Otherwise it uses `/${{ github.event.repository.name }}/` (`/Aimwebsite/` for this repository), even when Pages has not finished provisioning.
+The GitHub Actions workflow `.github/workflows/deploy-pages.yml` builds `dist/` and deploys to GitHub Pages on push to `main` or `workflow_dispatch`. If a custom domain is enabled (`public/CNAME` or the `CUSTOM_DOMAIN` repository variable), the workflow uses base `/` and copies `CNAME` into the Pages artifact. Otherwise it uses `/${{ github.event.repository.name }}/` (`/Aimwebsite/` for this repository), even when Pages has not finished provisioning.
 
-Direct loads of routes such as `/property-management` are supported by copying `index.html` into each route folder at build time, plus a `404.html` fallback.
+Direct loads of routes such as `/property-management` are supported by copying `index.html` into each route folder at build time, plus a `404.html` fallback that restores the original path at the configured base.
 
 ### Custom domain on Cloudflare
 
-1. In the GitHub repository, enable Pages and set the custom domain to `aim.management`.
-2. Add `public/CNAME` containing `aim.management`, or set the repository variable `CUSTOM_DOMAIN` to `aim.management`.
-3. In Cloudflare DNS for `aim.management`, point the apex/`www` records at GitHub Pages as documented by GitHub, and keep HTTPS enabled.
+1. In the GitHub repository, enable Pages and set the custom domain to `aim.management`. GitHub Actions deployments use this Pages setting for the domain; keep `public/CNAME` in the repo so the workflow builds for root `/`.
+2. `public/CNAME` contains `aim.management`. The repository variable `CUSTOM_DOMAIN` can also be set to `aim.management`.
+3. In DNS for `aim.management`, point the apex/`www` records at GitHub Pages as documented by GitHub, and keep HTTPS enabled.
 4. Wait for DNS and certificate issuance, then confirm `https://aim.management/` serves this site.
 
 Nick approved publishing this source to the repository. Keep the client checklist in `docs/CLIENT_APPROVAL_CHECKLIST.md` for remaining launch confirmations.

@@ -82,11 +82,40 @@ jobs:
           if [ "$VITE_BASE_PATH" = "/" ]; then
             grep -q 'src="/assets/' dist/index.html
             grep -q 'href="/favicons/' dist/index.html
+            if grep -q '/Aimwebsite/' dist/index.html dist/404.html; then
+              echo "Root custom-domain build still references /Aimwebsite/." >&2
+              exit 1
+            fi
           else
             grep -q "src=\"${VITE_BASE_PATH}assets/" dist/index.html
             grep -q "href=\"${VITE_BASE_PATH}favicons/" dist/index.html
           fi
           test -f dist/404.html
+          grep -q "var base = '${VITE_BASE_PATH}';" dist/404.html
+          if grep -q '__AIM_BASE_URL__' dist/404.html; then
+            echo "dist/404.html still contains the unreplaced SPA base placeholder." >&2
+            exit 1
+          fi
+          if [ -f public/CNAME ]; then
+            expected_cname="$(tr -d '[:space:]' < public/CNAME)"
+            if [ -z "$expected_cname" ]; then
+              echo "public/CNAME is empty." >&2
+              exit 1
+            fi
+            if [ "$VITE_BASE_PATH" != "/" ]; then
+              echo "public/CNAME requires VITE_BASE_PATH=/ for the custom domain, got ${VITE_BASE_PATH}." >&2
+              exit 1
+            fi
+            if [ ! -f dist/CNAME ]; then
+              echo "public/CNAME is present but dist/CNAME is missing from the Pages artifact." >&2
+              exit 1
+            fi
+            built_cname="$(tr -d '[:space:]' < dist/CNAME)"
+            if [ "$built_cname" != "$expected_cname" ]; then
+              echo "dist/CNAME ($built_cname) does not match public/CNAME ($expected_cname)." >&2
+              exit 1
+            fi
+          fi
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
