@@ -51,8 +51,8 @@ export function TenantResourcesPage() {
           <article id="request-maintenance" className="rounded-2xl border border-slate-200 p-5">
             <h3 className="font-serif text-xl text-navy">Request Maintenance</h3>
             <p className="mt-2 leading-7">
-              A dedicated maintenance link is pending confirmation. Sign in to the Resident Portal or
-              call {site.phoneDisplay} for urgent maintenance.
+              Submit maintenance requests through your Resident Portal, or call {site.phoneDisplay}{' '}
+              for urgent issues.
             </p>
             {appfolio.submitMaintenance.url ? (
               <AppfolioLink href={appfolio.submitMaintenance.url} className="mt-4 inline-flex font-semibold text-aim">

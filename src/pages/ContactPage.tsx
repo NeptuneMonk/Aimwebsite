@@ -91,7 +91,7 @@ export function ContactPage() {
         <div id="contact-form">
           <h2 className="font-serif text-3xl text-navy">Send a message</h2>
           <p className="mt-3 leading-7">
-            The form below prepares a prefilled email. It does not post to a website backend.
+            Share a few details below and we will follow up from the Aberdeen office.
           </p>
           <div className="mt-6">
             <ContactForm />

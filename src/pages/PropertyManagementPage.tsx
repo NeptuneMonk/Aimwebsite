@@ -189,12 +189,12 @@ export function PropertyManagementPage() {
           {
             to: '/choosing-a-property-manager',
             label: 'Choosing a Property Manager in Aberdeen, SD',
-            text: 'What local owners should look for, plus AIM’s verified services.',
+            text: 'What local owners should look for, plus AIM’s management services.',
           },
           {
             to: '/owner-resources',
             label: 'Owner Resources',
-            text: 'Portal status, inspections, onboarding, and owner FAQs.',
+            text: 'Portal access, inspections, onboarding, and owner FAQs.',
           },
         ]}
       />

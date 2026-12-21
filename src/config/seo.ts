@@ -73,7 +73,7 @@ export const pageSeo: Record<string, PageSeo> = {
   '/choosing-a-property-manager': {
     title: 'Choosing a Property Manager in Aberdeen, SD | AIM Owner Guide',
     description:
-      'What single-family and multifamily owners in Aberdeen and Brown County should look for when hiring a property manager, plus AIM’s verified local services.',
+      'What single-family and multifamily owners in Aberdeen and Brown County should look for when hiring a property manager, plus AIM’s local services.',
     path: '/choosing-a-property-manager',
     keywords:
       'property manager Aberdeen SD, choosing a property manager Brown County, rental management Aberdeen South Dakota',
@@ -89,7 +89,7 @@ export const pageSeo: Record<string, PageSeo> = {
   '/rent-assistance-aberdeen': {
     title: 'Aberdeen, SD Rent & Utility Assistance Resources | AIM',
     description:
-      'A directory of official Aberdeen, Brown County, and South Dakota rent, housing, and utility assistance resources, with verified links and phone numbers.',
+      'A directory of official Aberdeen, Brown County, and South Dakota rent, housing, and utility assistance resources, with official links and phone numbers.',
     path: '/rent-assistance-aberdeen',
     keywords:
       'rent assistance Aberdeen SD, utility assistance Brown County, Aberdeen Housing Authority, LIEAP South Dakota, 211 South Dakota',

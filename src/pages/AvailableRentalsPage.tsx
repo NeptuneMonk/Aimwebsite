@@ -29,8 +29,8 @@ export function AvailableRentalsPage() {
         <div className="rounded-2xl bg-navy px-6 py-8 text-white">
           <h2 className="font-serif text-3xl">View live availability</h2>
           <p className="mt-3 max-w-3xl text-white/90">
-            AIM posts current rentals on AppFolio. The listings below are AIM’s live AppFolio
-            availability, themed in AIM blue. This website does not scrape or invent vacancies.
+            AIM posts current rentals on AppFolio. Browse the live listings below, review each
+            property, and apply from that listing’s Apply Now button.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <AppfolioLink

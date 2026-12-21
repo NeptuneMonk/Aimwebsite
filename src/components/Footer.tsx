@@ -69,7 +69,11 @@ export function Footer() {
                 Resident Access
               </AppfolioLink>
             </p>
-            <p>Owner Portal: pending confirmation</p>
+            <p>
+              <Link to="/owner-resources#owner-portal" className="hover:text-white">
+                Owner Portal
+              </Link>
+            </p>
             <p>
               <Link to="/privacy-policy" className="hover:text-white">
                 Privacy Policy

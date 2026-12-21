@@ -84,8 +84,7 @@ export function ContactForm() {
         <textarea id="message" name="message" required rows={5} className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2" />
       </div>
       <p className="text-sm text-charcoal">
-        This form currently opens a prefilled email to {site.email}. It does not submit to a hidden
-        server. Formspree or Web3Forms can be enabled later in <code>src/config/site.ts</code>.
+        Submitting opens a prefilled email to {site.email}, or call our office at {site.phoneDisplay}.
       </p>
       <button type="submit" className="rounded-md bg-aim px-5 py-2.5 font-semibold text-white hover:bg-aim-dark">
         Send message
