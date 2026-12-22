@@ -3,10 +3,10 @@
  * Edit this file to update NAP, hours, SEO defaults, and the contact form.
  *
  * Contact form:
- * - Default `provider: 'mailto'` opens a prefilled email to info@aim.management.
+ * - `provider: 'web3forms'` submits the Contact page form to the office inbox.
+ * - `provider: 'mailto'` opens a prefilled email to info@aim.management.
  *   This static site never fakes a backend POST.
- * - After Melanie & Riley approve a form vendor, set `provider` to `'formspree'`
- *   or `'web3forms'` and fill in the matching ID below.
+ * - `provider: 'formspree'` remains available if a Formspree form ID is supplied.
  */
 export const site = {
   legalName: 'Aberdeen Investment Management Inc.',
@@ -45,9 +45,9 @@ export const site = {
   equalHousingNotice:
     'Aberdeen Investment Management Inc. is an Equal Housing Opportunity provider. We do business in accordance with the Federal Fair Housing Act.',
   contactForm: {
-    provider: 'mailto' as 'mailto' | 'formspree' | 'web3forms',
+    provider: 'web3forms' as 'mailto' | 'formspree' | 'web3forms',
     formspreeFormId: '',
-    web3formsAccessKey: '',
+    web3formsAccessKey: 'cb98ccb4-a5e6-4389-b36a-00b699512039',
   },
 } as const
 

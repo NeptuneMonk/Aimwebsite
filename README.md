@@ -34,15 +34,15 @@ Edit these files instead of hunting through page components:
 
 ### Contact form
 
-The default form in `src/config/site.ts` uses `provider: 'mailto'`. Submitting the form opens a prefilled email to `info@aim.management`. The site does not fake a backend POST.
+The Contact page form in `src/config/site.ts` uses `provider: 'web3forms'` and submits directly to the office inbox at `info@aim.management`. The public access key is stored in `web3formsAccessKey`.
 
-After approval, set:
+To fall back to a prefilled email, set `provider: 'mailto'`. Formspree remains available if a form ID is supplied:
 
 ```ts
 contactForm: {
-  provider: 'formspree', // or 'web3forms'
-  formspreeFormId: 'your-form-id',
-  web3formsAccessKey: '',
+  provider: 'web3forms', // or 'mailto' / 'formspree'
+  formspreeFormId: '',
+  web3formsAccessKey: 'your-access-key',
 }
 ```
 

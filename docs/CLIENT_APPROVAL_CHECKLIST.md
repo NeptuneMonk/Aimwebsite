@@ -18,7 +18,7 @@ For Melanie R. Bobby and Riley, before GitHub Pages deployment.
 ## Contact and forms
 
 - [ ] Confirm the public email should remain `info@aim.management`.
-- [ ] Choose the contact-form path: keep `mailto:` (current), or approve Formspree / Web3Forms and provide the form ID or access key.
+- [ ] Confirm the Contact page form should keep sending inquiries to `info@aim.management`.
 - [ ] Confirm office hours remain Monday–Friday, 9:00 AM – 5:00 PM.
 
 ## Local guides
