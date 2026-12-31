@@ -5,9 +5,8 @@
  * and `status: 'pending_confirmation'`.
  *
  * After Melanie & Riley provide the missing links, set:
- * - ownerPortal.url
  * - submitMaintenance.url
- * and change each `status` to `'verified'`.
+ * and change `status` to `'verified'`.
  */
 export const appfolio = {
   accountHost: 'https://aimmanagement.appfolio.com',
@@ -36,11 +35,11 @@ export const appfolio = {
   },
   ownerPortal: {
     label: 'Owner Portal',
-    url: null as string | null,
-    verified: false,
-    status: 'pending_confirmation' as const,
+    url: 'https://aimmanagement.appfolio.com/oportal/users/log_in' as string | null,
+    verified: true,
+    status: 'verified' as const,
     notes:
-      'Owner Portal URL has not been confirmed. Do not invent an AppFolio owner login URL. Until confirmed, owners should use the Contact page.',
+      'Verified AIM AppFolio Owner Portal sign-in. The login page shows Aberdeen Investment Management, 1205 6th Ave SW Suite 1, and www.aim.management.',
   },
   submitMaintenance: {
     label: 'Request Maintenance',

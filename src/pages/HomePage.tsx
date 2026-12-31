@@ -50,8 +50,15 @@ export function HomePage() {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#f7f1e6]/95 via-[#f7f1e6]/82 to-transparent" />
         <div className="relative mx-auto flex min-h-[34rem] max-w-6xl items-center px-4 py-16">
-          <div className="max-w-xl">
-            <h1 className="font-serif text-4xl leading-tight text-navy md:text-5xl">Your Property. Our Priority.</h1>
+          <div className="max-w-2xl">
+            <h1 className="text-navy">
+              <span className="block font-sans text-base font-semibold tracking-wide text-aim-dark sm:text-lg md:text-xl">
+                Aberdeen Investment Management:
+              </span>
+              <span className="mt-2 block font-serif text-3xl leading-tight sm:text-4xl md:text-5xl">
+                Investing in You and Your Property.
+              </span>
+            </h1>
             <div className="mt-4 h-1 w-16 bg-aim" />
             <p className="mt-5 text-lg leading-8 text-slate">
               Professional management for single-family homes and multifamily rental properties

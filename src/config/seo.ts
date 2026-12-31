@@ -1,3 +1,5 @@
+import { site } from './site'
+
 export type PageSeo = {
   title: string
   description: string
@@ -57,7 +59,7 @@ export const pageSeo: Record<string, PageSeo> = {
   '/contact': {
     title: 'Contact AIM | Property Management Office Aberdeen SD',
     description:
-      'Contact Aberdeen Investment Management Inc. at 1205 6th Ave SW Suite 4, Aberdeen, SD 57401. Call 605.225.8520 or email info@aim.management. Monday–Friday, 9:00 AM – 5:00 PM.',
+      `Contact Aberdeen Investment Management Inc. at ${site.address.display}. Call ${site.phoneDisplay} or email ${site.email}. ${site.reachUsNote}`,
     path: '/contact',
     keywords:
       'contact Aberdeen Investment Management, AIM office Aberdeen SD, property manager phone Aberdeen SD',

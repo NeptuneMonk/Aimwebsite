@@ -23,8 +23,8 @@ Edit these files instead of hunting through page components:
 
 | File | Purpose |
 | --- | --- |
-| `src/config/site.ts` | Business name, NAP, hours, email, map, contact-form provider |
-| `src/config/appfolio.ts` | Verified AppFolio URLs, official listings-embed settings, and pending Owner Portal / Maintenance placeholders |
+| `src/config/site.ts` | Business name, NAP, reach-us note, email, map, Google review link, contact-form provider |
+| `src/config/appfolio.ts` | Verified AppFolio URLs, official listings-embed settings, and the pending Maintenance placeholder |
 | `src/config/navigation.ts` | Header utility links, main nav, footer columns |
 | `src/config/team.ts` | Melanie R. Bobby profile and Riley placeholder |
 | `src/config/seo.ts` | Per-page titles, descriptions, and keywords |
@@ -60,6 +60,7 @@ contactForm: {
 - `/living-in-aberdeen`
 - `/rent-assistance-aberdeen`
 - `/privacy-policy` (verbatim main Privacy Policy and Messaging Privacy Policy; `/privacy` redirects here)
+- `/owners` and `/owner` redirect to `/owner-resources`
 
 Insurance content and 5th Street Storage are intentionally omitted.
 
@@ -81,7 +82,7 @@ VITE_BASE_PATH=/ npm run build
 
 The GitHub Actions workflow `.github/workflows/deploy-pages.yml` builds `dist/` and deploys to GitHub Pages on push to `main` or `workflow_dispatch`. If a custom domain is enabled (`public/CNAME` or the `CUSTOM_DOMAIN` repository variable), the workflow uses base `/` and copies `CNAME` into the Pages artifact. Otherwise it uses `/${{ github.event.repository.name }}/` (`/Aimwebsite/` for this repository), even when Pages has not finished provisioning.
 
-Direct loads of routes such as `/property-management` are supported by copying `index.html` into each route folder at build time, plus a `404.html` fallback that restores the original path at the configured base.
+Direct loads of routes such as `/property-management` are supported by copying `index.html` into each route folder at build time, including aliases such as `/owners` and `/owner`. Unknown paths stay on `404.html`, which GitHub Pages serves with HTTP 404 and `noindex`.
 
 ### Custom domain on Cloudflare
 

@@ -13,6 +13,7 @@ import {
 import { rentingGuideFaqs } from '../config/faqs'
 import { cityResources, housingGuides } from '../config/localResources'
 import { pageSeo } from '../config/seo'
+import { site } from '../config/site'
 
 const seo = pageSeo['/renting-in-aberdeen']
 
@@ -108,9 +109,8 @@ export function RentingInAberdeenPage() {
           <h2 className="font-serif text-3xl">Why rent with a local Aberdeen manager</h2>
           <p className="mt-4 max-w-3xl leading-8 text-white/90">
             AIM is a local property management company serving Aberdeen and surrounding communities.
-            Residents can use AppFolio to pay rent online, and the local team can be reached at the
-            Aberdeen office during weekday hours. Residents can submit maintenance requests through
-            the Resident Portal, or call 605.225.8520 for urgent issues.
+            Residents can use AppFolio to pay rent online. {site.reachUsNote} Residents can submit
+            maintenance requests through the Resident Portal, or call 605.225.8520 for urgent issues.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to="/available-rentals" className="rounded-md bg-aim px-5 py-3 font-semibold text-white">

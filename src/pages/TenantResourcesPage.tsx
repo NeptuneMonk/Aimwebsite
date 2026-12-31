@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { AppfolioLink } from '../components/AppfolioLink'
 import { FaqList } from '../components/FaqList'
+import { GoogleReviewLink } from '../components/GoogleReviewLink'
 import { GuideLinks } from '../components/GuideLinks'
 import { PageHero } from '../components/PageHero'
 import { Seo, breadcrumbSchema, faqSchema, localBusinessSchema } from '../components/Seo'
@@ -81,7 +82,7 @@ export function TenantResourcesPage() {
           <article id="office-support" className="rounded-2xl border border-slate-200 p-5">
             <h3 className="font-serif text-xl text-navy">Office Support</h3>
             <p className="mt-2 leading-7">
-              Call {site.phoneDisplay} or email {site.email}. Hours: {site.hoursDisplay}.
+              Call {site.phoneDisplay} or email {site.email}. {site.reachUsNote}
             </p>
             <Link to="/contact" className="mt-4 inline-flex font-semibold text-aim">
               Contact the office →
@@ -97,6 +98,10 @@ export function TenantResourcesPage() {
             <FaqList items={tenantFaqs} />
           </div>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-16">
+        <GoogleReviewLink className="inline-flex rounded-md bg-aim px-5 py-3 font-semibold text-white hover:bg-aim-dark" />
       </section>
 
       <GuideLinks

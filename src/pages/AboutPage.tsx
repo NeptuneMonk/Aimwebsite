@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { GoogleReviewLink } from '../components/GoogleReviewLink'
 import { GuideLinks } from '../components/GuideLinks'
 import { PageHero } from '../components/PageHero'
 import { Seo, breadcrumbSchema, localBusinessSchema } from '../components/Seo'
@@ -20,20 +21,30 @@ export function AboutPage() {
       />
       <PageHero
         eyebrow="About AIM"
-        title="Local property management in Aberdeen, SD"
-        description="Aberdeen Investment Management Inc. serves owners and tenants in Aberdeen and surrounding communities."
+        title="About Aberdeen Investment Management"
         image="/images/aim-hero-small-house.jpg"
         imageAlt="A single-story home with a landscaped front yard"
       />
 
       <section id="who-we-are" className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="font-serif text-3xl text-navy">Who we are</h2>
-        <div className="mt-3 h-1 w-16 bg-aim" />
-        <p className="mt-4 max-w-3xl leading-8">
-          Aberdeen Investment Management Inc. is a local property management company. The team
-          manages single-family homes and multifamily rental properties and uses AppFolio portals for
-          owners and tenants. The office is at {site.address.display}.
-        </p>
+        <div className="max-w-3xl space-y-5 leading-8">
+          <p>
+            At AIM, our motto has always been simple: we're investing in you. Melanie Bobby has been
+            helping Aberdeen property owners, buyers, and renters since 2013, and in 2023 that
+            experience became Aberdeen Investment Management, a company focused completely on local
+            property management.
+          </p>
+          <p>
+            We're not a faraway call center. We live here, we know these neighborhoods, and we treat
+            every property like it's our own. That means quick answers, honest communication, and
+            taking care of the details so owners can enjoy their investment instead of worrying about
+            it.
+          </p>
+          <p>
+            Whether you own one rental or a growing portfolio, or you're looking for your next place
+            to call home, AIM is here to invest in you.
+          </p>
+        </div>
       </section>
 
       <section id="team" className="bg-surface py-16">
@@ -87,12 +98,14 @@ export function AboutPage() {
         <h2 className="font-serif text-3xl text-navy">Local market focus</h2>
         <p className="mt-4 max-w-3xl leading-8">
           AIM’s work is focused on Aberdeen, SD and surrounding communities, including rural towns in
-          the area. Owners and tenants can reach the office at {site.phoneDisplay} during{' '}
-          {site.hoursDisplay}.
+          the area. The office is at {site.address.display}. {site.reachUsNote}
         </p>
-        <Link to="/contact" className="mt-6 inline-flex rounded-md bg-aim px-5 py-3 font-semibold text-white">
-          Contact AIM →
-        </Link>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link to="/contact" className="inline-flex rounded-md bg-aim px-5 py-3 font-semibold text-white">
+            Contact AIM →
+          </Link>
+          <GoogleReviewLink className="inline-flex rounded-md border border-navy bg-white px-5 py-3 font-semibold text-navy hover:bg-surface" />
+        </div>
       </section>
 
       <GuideLinks

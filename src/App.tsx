@@ -36,6 +36,11 @@ export default function App() {
             <Route path="/rent-assistance-aberdeen" element={<RentAssistancePage />} />
             <Route path="/privacy-policy" element={<PrivacyPage />} />
             <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
+            <Route path="/privacy/" element={<Navigate to="/privacy-policy" replace />} />
+            <Route path="/owners" element={<Navigate to="/owner-resources" replace />} />
+            <Route path="/owners/" element={<Navigate to="/owner-resources" replace />} />
+            <Route path="/owner" element={<Navigate to="/owner-resources" replace />} />
+            <Route path="/owner/" element={<Navigate to="/owner-resources" replace />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>
