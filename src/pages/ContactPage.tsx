@@ -19,7 +19,7 @@ export function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Contact Aberdeen Investment Management"
-        description="Call, email, or visit the Aberdeen office. Use a prefilled email if you want to start an owner, tenant, or maintenance conversation."
+        description="Call, email, or visit the Aberdeen office. Send a message below if you want to start an owner, tenant, or maintenance conversation."
         image="/images/hero-midwest-ranch.jpg"
         imageAlt="A modest single-family ranch home with a green lawn"
       />
