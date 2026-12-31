@@ -2,7 +2,7 @@
 
 Copy-paste these `https://aim.management` URLs into Google Ads sitelinks and targeted landing anchors. Each hash lands on a named section, and `scroll-margin-top` keeps the heading visible below the sticky header on mobile and desktop.
 
-Direct loads, in-app navigation, and GitHub Pages `404.html` SPA restores all honor `location.hash`.
+Direct loads and in-app navigation honor `location.hash`. Known routes and aliases that still hit GitHub Pages `404.html` are restored into the app with the original hash.
 
 ## Owner Acquisition
 
@@ -54,7 +54,7 @@ Direct loads, in-app navigation, and GitHub Pages `404.html` SPA restores all ho
 | Move-in / move-out | https://aim.management/tenant-resources#move-in-out |
 | Office support | https://aim.management/tenant-resources#office-support |
 | Office location | https://aim.management/contact#office-location |
-| Office hours | https://aim.management/contact#hours |
+| Reach us | https://aim.management/contact#hours |
 
 ## Aberdeen Local Guides
 

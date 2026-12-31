@@ -58,8 +58,8 @@ export function ContactPage() {
           </div>
 
           <div id="hours">
-            <h2 className="font-serif text-3xl text-navy">Office hours</h2>
-            <p className="mt-3 leading-7">{site.hoursDisplay}</p>
+            <h2 className="font-serif text-3xl text-navy">Reach us</h2>
+            <p className="mt-3 leading-7">{site.reachUsNote}</p>
           </div>
 
           <div id="owner-inquiry">

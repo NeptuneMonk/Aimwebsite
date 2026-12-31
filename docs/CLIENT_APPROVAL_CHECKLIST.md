@@ -4,7 +4,7 @@ For Melanie R. Bobby and Riley, before GitHub Pages deployment.
 
 ## AppFolio links
 
-- [ ] Confirm the Owner Portal URL, or confirm that owners should keep using the office contact path for now.
+- [x] Owner Portal URL verified: https://aimmanagement.appfolio.com/oportal/users/log_in shows the Aberdeen Investment Management Owner Portal sign-in page.
 - [ ] Confirm a dedicated Request Maintenance URL, or confirm that tenants should keep using the Resident Portal and `605.225.8520`.
 - [ ] Confirm that Available Rentals should continue to point to https://aimmanagement.appfolio.com/listings.
 - [ ] Confirm that Resident Portal should continue to point to https://aimmanagement.appfolio.com/connect/users/sign_in.
@@ -19,7 +19,7 @@ For Melanie R. Bobby and Riley, before GitHub Pages deployment.
 
 - [ ] Confirm the public email should remain `info@aim.management`.
 - [ ] Confirm the Contact page form should keep sending inquiries to `info@aim.management`.
-- [ ] Confirm office hours remain Monday–Friday, 9:00 AM – 5:00 PM.
+- [ ] Confirm the public reach-us note: “Call or email anytime. Online resident and owner portals are open 24/7.”
 
 ## Local guides
 

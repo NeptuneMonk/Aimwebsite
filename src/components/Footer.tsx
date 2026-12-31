@@ -4,6 +4,7 @@ import { footerColumns } from '../config/navigation'
 import { site } from '../config/site'
 import { assetUrl } from '../lib/assets'
 import { AppfolioLink } from './AppfolioLink'
+import { GoogleReviewLink } from './GoogleReviewLink'
 import { EqualHousingIcon } from './Icons'
 
 export function Footer() {
@@ -55,7 +56,10 @@ export function Footer() {
                 {site.email}
               </a>
             </p>
-            <p>{site.hoursDisplay}</p>
+            <p>{site.reachUsNote}</p>
+            <p className="mt-3">
+              <GoogleReviewLink className="font-semibold text-white hover:underline" />
+            </p>
           </div>
           <div className="text-sm leading-6 text-slate-200">
             <p className="font-semibold text-white">AppFolio portals</p>
@@ -70,9 +74,15 @@ export function Footer() {
               </AppfolioLink>
             </p>
             <p>
-              <Link to="/owner-resources#owner-portal" className="hover:text-white">
-                Owner Portal
-              </Link>
+              {appfolio.ownerPortal.url ? (
+                <AppfolioLink href={appfolio.ownerPortal.url} className="hover:text-white">
+                  Owner Portal
+                </AppfolioLink>
+              ) : (
+                <Link to="/owner-resources#owner-portal" className="hover:text-white">
+                  Owner Portal
+                </Link>
+              )}
             </p>
             <p>
               <Link to="/privacy-policy" className="hover:text-white">

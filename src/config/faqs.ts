@@ -1,3 +1,5 @@
+import { site } from './site'
+
 export type FaqItem = {
   question: string
   answer: string
@@ -30,9 +32,9 @@ export const tenantFaqs: FaqItem[] = [
       'AIM documents property condition with pictures prior to move-in and a move-in video. The company also completes a move-out inspection. Additional inspections may be requested.',
   },
   {
-    question: 'What are the office hours and phone number?',
+    question: 'How can I reach the office?',
     answer:
-      'The office is open Monday–Friday, 9:00 AM – 5:00 PM. Call 605.225.8520 or email info@aim.management.',
+      `${site.reachUsNote} Call ${site.phoneDisplay} or email ${site.email}.`,
   },
 ]
 
@@ -50,7 +52,7 @@ export const ownerFaqs: FaqItem[] = [
   {
     question: 'How can owners review statements and documents?',
     answer:
-      'AIM uses AppFolio for owner and tenant portals. Need Owner Portal access? Call our office at 605.225.8520 or email info@aim.management and we’ll get you right in.',
+      'Owners can sign in to the AppFolio Owner Portal at https://aimmanagement.appfolio.com/oportal/users/log_in. If you need help getting access, call 605.225.8520 or email info@aim.management.',
   },
   {
     question: 'What inspections does AIM complete?',

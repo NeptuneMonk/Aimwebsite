@@ -2,7 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Aberdeen Investment Management Inc.</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found | Aberdeen Investment Management Inc.</title>
     <script>
       (function () {
         var known = [
@@ -18,15 +20,27 @@
           'rent-assistance-aberdeen',
           'privacy',
           'privacy-policy',
+          'owners',
+          'owner',
         ];
         var base = '__AIM_BASE_URL__';
-        var segments = location.pathname.split('/').filter(Boolean);
+        var pathname = location.pathname;
+        var relative = pathname;
         var pathSegmentsToKeep = 0;
 
         if (base.slice(0, 2) !== '__') {
           pathSegmentsToKeep = base.split('/').filter(Boolean).length;
-        } else if (segments.length && known.indexOf(segments[0]) === -1) {
-          pathSegmentsToKeep = 1;
+          if (base !== '/' && pathname.indexOf(base) === 0) {
+            relative = '/' + pathname.slice(base.length);
+          } else if (base !== '/' && pathname === base.slice(0, -1)) {
+            relative = '/';
+          }
+        }
+
+        var segments = relative.split('/').filter(Boolean);
+        var isKnownRoute = segments.length === 1 && known.indexOf(segments[0]) !== -1;
+        if (!isKnownRoute) {
+          return;
         }
 
         var l = window.location;
@@ -51,6 +65,59 @@
         );
       })();
     </script>
+    <style>
+      body {
+        margin: 0;
+        min-width: 320px;
+        background: #ffffff;
+        color: #334155;
+        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      }
+      main {
+        max-width: 48rem;
+        margin: 0 auto;
+        padding: 5rem 1rem;
+        text-align: center;
+      }
+      h1 {
+        margin: 0;
+        color: #0f2942;
+        font-family: Merriweather, Georgia, "Times New Roman", serif;
+        font-size: 2.25rem;
+        line-height: 1.2;
+      }
+      p {
+        margin: 1rem 0 0;
+        line-height: 1.75;
+      }
+      a {
+        display: inline-flex;
+        margin-top: 1.5rem;
+        border-radius: 0.375rem;
+        background: #0083c2;
+        color: #ffffff;
+        padding: 0.75rem 1.25rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+    </style>
   </head>
-  <body></body>
+  <body>
+    <main>
+      <h1>Page not found</h1>
+      <p>The page you requested is not part of this website.</p>
+      <p>
+        <a id="home-link" href="/">Return home</a>
+      </p>
+    </main>
+    <script>
+      (function () {
+        var base = '__AIM_BASE_URL__';
+        var home = document.getElementById('home-link');
+        if (home && base.slice(0, 2) !== '__') {
+          home.setAttribute('href', base);
+        }
+      })();
+    </script>
+  </body>
 </html>

@@ -8,6 +8,20 @@ type JsonLd = Record<string, unknown>
 
 type SeoProps = {
   jsonLd?: JsonLd[]
+  noindex?: boolean
+  title?: string
+  description?: string
+}
+
+const aliasCanonicalPath: Record<string, string> = {
+  '/privacy': '/privacy-policy',
+  '/owners': '/owner-resources',
+  '/owner': '/owner-resources',
+}
+
+function normalizePath(pathname: string): string {
+  if (!pathname || pathname === '/') return '/'
+  return pathname.replace(/\/+$/, '') || '/'
 }
 
 function upsertMeta(selector: string, attributes: Record<string, string>) {
@@ -31,40 +45,65 @@ function upsertLink(rel: string, href: string) {
   element.setAttribute('href', href)
 }
 
-export function Seo({ jsonLd = [] }: SeoProps) {
+function removeCanonical() {
+  document.head.querySelector('link[rel="canonical"]')?.remove()
+}
+
+export function Seo({ jsonLd = [], noindex = false, title, description }: SeoProps) {
   const location = useLocation()
-  const seo = pageSeo[location.pathname] ?? pageSeo['/']
+  const normalizedPath = normalizePath(location.pathname)
+  const seoPath = aliasCanonicalPath[normalizedPath] ?? normalizedPath
+  const seo = pageSeo[seoPath]
+  const isNotFound = noindex || !seo
 
   useEffect(() => {
-    const canonical = absoluteUrl(seo.path)
+    const pageTitle = title ?? seo?.title ?? 'Page not found | Aberdeen Investment Management Inc.'
+    const pageDescription =
+      description ?? seo?.description ?? 'The page you requested is not part of this website.'
+    const canonical = seo ? absoluteUrl(seo.path) : null
     const image = `${site.domain}${assetUrl(site.ogImagePath).replace(import.meta.env.BASE_URL, '/')}`
 
-    document.title = seo.title
-    upsertMeta('meta[name="description"]', { name: 'description', content: seo.description })
-    upsertMeta('meta[name="keywords"]', { name: 'keywords', content: seo.keywords })
-    upsertMeta('meta[property="og:title"]', { property: 'og:title', content: seo.title })
-    upsertMeta('meta[property="og:description"]', { property: 'og:description', content: seo.description })
+    document.title = pageTitle
+    upsertMeta('meta[name="description"]', { name: 'description', content: pageDescription })
+    upsertMeta('meta[name="robots"]', {
+      name: 'robots',
+      content: isNotFound ? 'noindex' : 'index,follow',
+    })
+    if (seo) {
+      upsertMeta('meta[name="keywords"]', { name: 'keywords', content: seo.keywords })
+    }
+    upsertMeta('meta[property="og:title"]', { property: 'og:title', content: pageTitle })
+    upsertMeta('meta[property="og:description"]', { property: 'og:description', content: pageDescription })
     upsertMeta('meta[property="og:type"]', { property: 'og:type', content: 'website' })
-    upsertMeta('meta[property="og:url"]', { property: 'og:url', content: canonical })
+    upsertMeta('meta[property="og:url"]', {
+      property: 'og:url',
+      content: canonical ?? `${site.domain}${normalizedPath === '/' ? '/' : normalizedPath}`,
+    })
     upsertMeta('meta[property="og:image"]', { property: 'og:image', content: image })
     upsertMeta('meta[property="og:locale"]', { property: 'og:locale', content: 'en_US' })
     upsertMeta('meta[property="og:site_name"]', { property: 'og:site_name', content: site.legalName })
     upsertMeta('meta[name="twitter:card"]', { name: 'twitter:card', content: 'summary_large_image' })
-    upsertMeta('meta[name="twitter:title"]', { name: 'twitter:title', content: seo.title })
-    upsertMeta('meta[name="twitter:description"]', { name: 'twitter:description', content: seo.description })
+    upsertMeta('meta[name="twitter:title"]', { name: 'twitter:title', content: pageTitle })
+    upsertMeta('meta[name="twitter:description"]', { name: 'twitter:description', content: pageDescription })
     upsertMeta('meta[name="twitter:image"]', { name: 'twitter:image', content: image })
-    upsertLink('canonical', canonical)
+    if (canonical) {
+      upsertLink('canonical', canonical)
+    } else {
+      removeCanonical()
+    }
 
     const existing = document.getElementById('aim-jsonld')
     existing?.remove()
-    const script = document.createElement('script')
-    script.id = 'aim-jsonld'
-    script.type = 'application/ld+json'
-    script.text = JSON.stringify(jsonLd.length === 1 ? jsonLd[0] : jsonLd)
-    document.head.appendChild(script)
+    if (!isNotFound && jsonLd.length > 0) {
+      const script = document.createElement('script')
+      script.id = 'aim-jsonld'
+      script.type = 'application/ld+json'
+      script.text = JSON.stringify(jsonLd.length === 1 ? jsonLd[0] : jsonLd)
+      document.head.appendChild(script)
+    }
     // jsonLd is rebuilt by each page render; stringify keeps the effect stable.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [JSON.stringify(jsonLd), seo])
+  }, [JSON.stringify(jsonLd), seo, isNotFound, title, description, normalizedPath])
 
   return null
 }
@@ -88,7 +127,6 @@ export function localBusinessSchema(): JsonLd {
       postalCode: site.address.postalCode,
       addressCountry: site.address.country,
     },
-    openingHours: site.hoursSchema,
     areaServed: site.areaServed.map((name) => ({ '@type': 'AdministrativeArea', name })),
   }
 }

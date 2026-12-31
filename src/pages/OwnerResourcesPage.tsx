@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AppfolioLink } from '../components/AppfolioLink'
 import { FaqList } from '../components/FaqList'
+import { GoogleReviewLink } from '../components/GoogleReviewLink'
 import { GuideLinks } from '../components/GuideLinks'
 import { PageHero } from '../components/PageHero'
 import { PendingLinkNotice } from '../components/PendingLinkNotice'
@@ -45,8 +46,9 @@ export function OwnerResourcesPage() {
           <article id="owner-portal" className="rounded-2xl border border-slate-200 p-6">
             <h2 className="font-serif text-2xl text-navy">Owner Portal</h2>
             <p className="mt-3 leading-7">
-              Need Owner Portal access? Call our office at 605.225.8520 or email info@aim.management
-              and we’ll get you right in.
+              {appfolio.ownerPortal.url
+                ? 'Sign in to the AppFolio Owner Portal to review your account. If you need help getting access, call 605.225.8520 or email info@aim.management.'
+                : 'Need Owner Portal access? Call our office at 605.225.8520 or email info@aim.management and we’ll get you right in.'}
             </p>
             {appfolio.ownerPortal.url ? (
               <AppfolioLink href={appfolio.ownerPortal.url} className="mt-4 inline-flex font-semibold text-aim">
@@ -106,6 +108,10 @@ export function OwnerResourcesPage() {
             <FaqList items={ownerFaqs} />
           </div>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-16">
+        <GoogleReviewLink className="inline-flex rounded-md bg-aim px-5 py-3 font-semibold text-white hover:bg-aim-dark" />
       </section>
 
       <GuideLinks
